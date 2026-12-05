@@ -7,6 +7,7 @@ Site estático do Ciência Plural (cienciaplural.com.br): jogos educativos de Ci
 - HTML, CSS e JavaScript puros. Sem framework, sem etapa de build e sem dependências: os arquivos vão ao ar como estão.
 - A Netlify publica a branch `main` a partir da raiz do repositório. Cada pull request gera uma prévia.
 - O repositório é público, e tudo o que está nele pode ser baixado. Só entra aqui o que vai ao ar. Nunca coloque chaves de API, senhas ou outros segredos no código.
+- Pastas e arquivos cujo nome começa com ponto, como `.claude/`, não são publicados no site. Arquivos internos do repositório ficam nesse tipo de pasta.
 
 ## Estrutura
 
@@ -16,8 +17,8 @@ Site estático do Ciência Plural (cienciaplural.com.br): jogos educativos de Ci
 - `sobre/`, `contato/`, `privacidade/`, `termos/`: páginas institucionais.
 - `css/` e `js/`: arquivos compartilhados. `js/consent.js` é o banner de consentimento.
 - `images/<jogo>/`: imagens de cada jogo. `images/og/`: imagens de compartilhamento.
-- Na raiz: `sitemap.xml`, `robots.txt`, `ads.txt`, `404.html` e `_redirects`.
-- `_redirects` impede que arquivos internos, como este, sejam servidos no site. Arquivo interno novo na raiz entra nessa lista.
+- Na raiz: `sitemap.xml`, `robots.txt`, `ads.txt` e `404.html`.
+- `.claude/CLAUDE.md`: este arquivo.
 
 ## Como mudar o site
 
