@@ -713,6 +713,37 @@
 
         .btn-tool:hover { background: var(--blue); }
 
+        /* ===== MENU DE FASES ===== */
+        .phase-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            max-width: 500px;
+            margin: 6px 0 14px;
+        }
+
+        .btn.phase-option {
+            width: 100%;
+            text-align: left;
+            font-size: 10px;
+            padding: 12px 16px;
+        }
+
+        .phase-option-sub,
+        .phase-option-tag {
+            display: block;
+            margin-top: 6px;
+            font-size: 7px;
+            line-height: 1.8;
+        }
+
+        .phase-option-sub { text-transform: none; }
+
+        @media (max-width: 480px) {
+            .btn.phase-option { font-size: 8px; padding: 10px 12px; }
+        }
+
         /* Interaction area */
         .interaction-area {
             display: flex;
@@ -1098,6 +1129,31 @@
         <br><br>
         <button class="btn btn-start" id="btn-confirm-name" onclick="confirmName()" disabled>🔬 ENTRAR NO LABORATÓRIO</button>
         <p style="font-size:7px;color:var(--indigo);margin-top:16px;line-height:2;text-align:center;">Jogo educativo — BNCC EF06CI01 | Misturas homogêneas e heterogêneas • 6º ano EF</p>
+    </div>
+
+    <!-- ===== TELA 2B: MENU DE FASES ===== -->
+    <div class="screen" id="screen-phase-select">
+        <div class="robot-container">
+            <div class="robot happy" id="robot-phase-select">
+                <div class="robot-antenna"></div>
+                <div class="robot-head">
+                    <div class="robot-screen">
+                        <div class="robot-eyes"><div class="robot-eye"></div><div class="robot-eye"></div></div>
+                        <div class="robot-mouth"></div>
+                    </div>
+                </div>
+                <div class="robot-body"></div>
+                <div class="robot-feet"><div class="robot-foot"></div><div class="robot-foot"></div></div>
+            </div>
+        </div>
+
+        <div class="dialog-box" style="max-width:500px;">
+            <span class="dialog-speaker">PIXEL:</span>
+            <span class="dialog-text" id="phase-select-dialog"></span>
+        </div>
+
+        <p class="name-prompt">ESCOLHA A FASE:</p>
+        <div class="phase-menu" id="phase-menu"></div>
     </div>
 
     <!-- ===== TELA 3: CARDS DE AULA ===== -->
@@ -1909,6 +1965,7 @@ const PHASES = [
 // ===== GAME STATE =====
 let state = {
     playerName: "",
+    startPhase: 0,
     currentPhase: 0,
     currentQuestion: 0,
     currentCard: 0,
@@ -1958,11 +2015,62 @@ function confirmName() {
 
     state.playerName = name;
     playSound('success');
-    document.getElementById('game-header').style.display = 'flex';
+    showPhaseSelect();
+}
 
-    // Start first phase
-    state.currentPhase = 0;
+// ===== MENU DE FASES =====
+function showPhaseSelect() {
+    document.getElementById('phase-select-dialog').textContent =
+        `${state.playerName}, por onde vamos começar? Se é a sua primeira vez no laboratório, comece pela Fase 1. Se a sua turma já está em outra fase, escolha abaixo.`;
+
+    const menu = document.getElementById('phase-menu');
+    menu.innerHTML = '';
+    PHASES.forEach((phase, index) => {
+        const btn = document.createElement('button');
+        btn.className = 'btn phase-option' + (index === 0 ? ' btn-start' : '');
+
+        const title = document.createElement('span');
+        title.textContent = phase.title;
+        btn.appendChild(title);
+
+        const sub = document.createElement('span');
+        sub.className = 'phase-option-sub';
+        sub.textContent = phase.subtitle;
+        btn.appendChild(sub);
+
+        if (index === 0) {
+            const tag = document.createElement('span');
+            tag.className = 'phase-option-tag';
+            tag.textContent = '★ Recomendada na primeira vez';
+            btn.appendChild(tag);
+        }
+
+        btn.onclick = () => startFromPhase(index);
+        menu.appendChild(btn);
+    });
+
+    showScreen('screen-phase-select');
+}
+
+function startFromPhase(index) {
+    playSound('click');
+    state.startPhase = index;
+    state.currentPhase = index;
+    document.getElementById('game-header').style.display = 'flex';
     loadPhaseCards();
+}
+
+// Questões das fases jogadas nesta partida (da fase escolhida até o fim)
+function playedQuestionTotal() {
+    return PHASES.slice(state.startPhase).reduce((acc, p) => acc + p.questions.length, 0);
+}
+
+function playedPhasesLabel() {
+    const first = state.startPhase + 1;
+    const last = PHASES.length;
+    if (first === last) return `Fase ${last}`;
+    if (last - first === 1) return `Fases ${first} e ${last}`;
+    return `Fases ${first} a ${last}`;
 }
 
 // ===== CARDS SYSTEM =====
@@ -2726,7 +2834,7 @@ function goToNextPhase() {
 
 // ===== CERTIFICATE =====
 function showCertificate() {
-    const totalQ = PHASES.reduce((acc, p) => acc + p.questions.length, 0);
+    const totalQ = playedQuestionTotal();
     const pct = (state.totalFirstTryCorrect / totalQ) * 100;
 
     let stars = 0;
@@ -2752,7 +2860,8 @@ function showCertificate() {
     document.getElementById('cert-name').textContent = state.playerName;
     document.getElementById('cert-rank').textContent = `${rankEmoji} ${rank} ${rankEmoji}`;
     document.getElementById('cert-stars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
-    document.getElementById('cert-score').textContent = `Acertos de primeira: ${state.totalFirstTryCorrect} de ${totalQ} questões`;
+    const phasesNote = state.startPhase > 0 ? ` (${playedPhasesLabel()})` : '';
+    document.getElementById('cert-score').textContent = `Acertos de primeira: ${state.totalFirstTryCorrect} de ${totalQ} questões${phasesNote}`;
     document.getElementById('cert-narrative').textContent = narrative;
 
     showScreen('screen-certificate');
@@ -2796,7 +2905,7 @@ function typeText(elementId, text, callback) {
 
 function updateHeader() {
     document.getElementById('ui-phase').textContent = `${state.currentPhase + 1}/4`;
-    const totalQ = PHASES.reduce((acc, p) => acc + p.questions.length, 0);
+    const totalQ = playedQuestionTotal();
     const pct = totalQ > 0 ? (state.totalFirstTryCorrect / totalQ) * 100 : 0;
     let stars = 0;
     if (pct >= 90) stars = 3;
@@ -2806,13 +2915,13 @@ function updateHeader() {
 }
 
 function updateProgressBar() {
-    const totalQuestions = PHASES.reduce((acc, p) => acc + p.questions.length, 0);
+    const totalQuestions = playedQuestionTotal();
     let answeredSoFar = 0;
-    for (let i = 0; i < state.currentPhase; i++) {
+    for (let i = state.startPhase; i < state.currentPhase; i++) {
         answeredSoFar += PHASES[i].questions.length;
     }
     answeredSoFar += state.currentQuestion;
-    const pct = (answeredSoFar / totalQuestions) * 100;
+    const pct = totalQuestions > 0 ? (answeredSoFar / totalQuestions) * 100 : 0;
     document.getElementById('progress-bar').style.width = pct + '%';
 }
 </script>
