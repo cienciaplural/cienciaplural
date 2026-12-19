@@ -207,6 +207,9 @@ ul, ol { list-style: none; }
 .page-content a.btn { color: #FFFFFF; text-decoration: none; }
 .page-content a.btn:hover { color: #FFFFFF; }
 
+/* Textos longos: justificados no computador, à esquerda no celular. */
+.texto-justificado { text-align: justify; }
+
 .about-block { margin-bottom: 36px; }
 .about-block h2 { margin-top: 0; }
 .about-cta { text-align: center; margin-top: 48px; padding-top: 32px; border-top: 1px solid #E8E8E8; }
@@ -244,7 +247,9 @@ ul, ol { list-style: none; }
   .nav-list.active { transform: translateY(0); opacity: 1; visibility: visible; }
   .nav-link { display: block; padding: 14px 24px; font-size: 1.05rem; }
   .nav-link::after { display: none; }
-  .hamburger { display: flex; }
+  /* Depois do menu na ordem, o botão fica no canto direito. */
+  .hamburger { display: flex; order: 1; margin-right: -8px; }
+  .texto-justificado { text-align: left; }
   .hero { padding: 60px 24px 50px; }
   .hero h1 { font-size: 2rem; }
   .hero p { font-size: 1rem; }
@@ -255,7 +260,10 @@ ul, ol { list-style: none; }
   .footer-content { grid-template-columns: 1fr; gap: 32px; }
   .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
     .ad-sidebar { display: none; }
-  .game-iframe-container iframe { height: 450px; }
+  /* O jogo usa quase toda a largura; as bordas livres servem para rolar a página. */
+  .game-wrapper { padding: 0 12px 32px; }
+  .game-wrapper .container { padding: 0; }
+  .game-iframe-container iframe { height: clamp(450px, 70vh, 620px); }
   .game-meta { flex-direction: column; gap: 8px; }
   .page-title { font-size: 1.7rem; }
 }
@@ -263,7 +271,6 @@ ul, ol { list-style: none; }
 @media (max-width: 480px) {
   .hero h1 { font-size: 1.7rem; }
   .btn-primary { font-size: 1rem; padding: 14px 28px; }
-  .game-iframe-container iframe { height: 350px; }
 }
 
 /* ===== SEARCH BAR ===== */
@@ -459,12 +466,27 @@ ul, ol { list-style: none; }
 }
 
 @media (max-width: 768px) {
+  /* No celular, os jogos ficam um abaixo do outro, todos à vista. */
+  .catalog-scroll {
+    flex-direction: column;
+    gap: 16px;
+    overflow: visible;
+    padding-bottom: 0;
+  }
   .catalog-card {
-    flex: 0 0 180px;
+    flex: none;
+  }
+  .catalog-card-link {
+    display: flex;
   }
   .catalog-card-thumb {
-    height: 110px;
-    font-size: 2.8rem;
+    flex: 0 0 88px;
+    height: auto;
+    font-size: 2.5rem;
+  }
+  .catalog-card-body {
+    flex: 1;
+    min-width: 0;
   }
   .catalog-card-title {
     font-size: 0.85rem;
