@@ -14,6 +14,7 @@ Site estático do Ciência Plural (cienciaplural.com.br): jogos educativos de Ci
 - `index.html`: página inicial.
 - `<jogo>/index.html`: página de cada jogo (codex-da-vida, energopolis, engenhoca, laboratorio-pixel, pixel-chef), com o jogo num iframe e o texto da página.
 - `jogos/<jogo>/`: o jogo em si, aberto pelo iframe.
+- `materiais/`: lista dos materiais; `materiais/<material>/` tem cada texto de estudo ou roteiro de aula.
 - `sobre/`, `contato/`, `privacidade/`, `termos/`: páginas institucionais.
 - `css/` e `js/`: arquivos compartilhados. `js/consent.js` é o banner de consentimento.
 - `images/<jogo>/`: imagens de cada jogo. `images/og/`: imagens de compartilhamento.
