@@ -709,6 +709,7 @@ ul, ol { list-style: none; }
 .folha-objetos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; margin-top: 10px; }
 .folha-objetos li { border-bottom: 1px solid #999; }
 .linhas { height: 96px; background: repeating-linear-gradient(to bottom, transparent 0 31px, #999 31px 32px); }
+.linhas-curtas { height: 64px; margin-bottom: 14px; }
 .linhas-desenho { height: 190px; border: 1px solid #999; border-radius: 6px; }
 .folha-credito.folha-credito { font-size: 0.85rem; margin: 24px 0 0; }
 
@@ -725,7 +726,27 @@ ul, ol { list-style: none; }
   body { background: none; }
   .header, .footer, #cookie-consent-banner, .folha-acao, .material-toc, .material-cta { display: none !important; }
   .page-content { margin-top: 0; padding: 0; }
-  .folha { border: none; padding: 0; }
+  html, body { font-size: 14px; }
+  .material p, .material li { line-height: 1.55; }
+  .material p { margin-bottom: 10px; }
+  .material-list li { margin-bottom: 4px; }
+  .machine { grid-template-columns: 210px 1fr; gap: 22px; }
+  .material h2, .material h3 { break-after: avoid; }
+  .material h2 { margin-top: 22px; margin-bottom: 8px; }
+  .material-table th, .material-table td { padding: 6px 10px; }
+  .machine, .material-quiz p, .material-table tr, .material-list li { break-inside: avoid; }
+  .machine { padding: 14px 0; }
+  .material-note, .table-scroll { break-inside: avoid; }
+  .material-quiz { padding: 6px 14px; margin-bottom: 6px; }
+  .material-quiz p { margin: 4px 0 0; }
+  #gabarito + .material-quiz p { margin-bottom: 10px; }
+  .material-foot { margin-top: 14px; padding-top: 0; }
+  .material-quiz { break-inside: avoid; }
+  .folha { border: none; padding: 0; margin-top: 0; break-before: page; }
+  #gabarito { break-before: page; margin-top: 0; }
+  #gabarito + .material-quiz { border: none; padding: 0; break-inside: auto; }
+  #gabarito + .material-quiz summary { display: none; }
+  .so-atividade .folha { break-before: auto; }
   .linhas, .material-table thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .folha-objetos { grid-template-columns: 1fr 1fr; }
   .so-atividade .material .container > :not(.folha) { display: none; }
