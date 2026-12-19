@@ -18,6 +18,8 @@ Site estático do Ciência Plural (cienciaplural.com.br): jogos educativos de Ci
 - `sobre/`, `contato/`, `privacidade/`, `termos/`: páginas institucionais.
 - `css/` e `js/`: arquivos compartilhados. `js/consent.js` é o banner de consentimento.
 - `images/<jogo>/`: imagens de cada jogo. `images/og/`: imagens de compartilhamento.
+- `images/marca/`: logo do menu e ícones. Na raiz, `favicon.ico`.
+- Identidade: verde `#027F7F`, violeta `#3E328C`, coral `#E14157`, azul-tinta `#202144`, fundo creme `#FBF1DE`; Nunito nos títulos e Inter nos textos. As cores ficam nas variáveis de `css/style.css`. Sem emojis em títulos e seções; só as capas dos jogos têm emoji.
 - Na raiz: `sitemap.xml`, `robots.txt`, `ads.txt` e `404.html`.
 - `.claude/CLAUDE.md`: este arquivo.
 
