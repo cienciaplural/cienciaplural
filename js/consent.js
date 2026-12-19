@@ -98,7 +98,7 @@
     banner.innerHTML =
       '<div class="consent-inner">' +
         '<p class="consent-text">' +
-          'Este site utiliza cookies do Google Analytics e Google AdSense para melhorar sua experiência e manter o projeto gratuito. ' +
+          'Este site utiliza cookies do Google Analytics e Google AdSense para melhorar sua experiência e manter os jogos gratuitos. ' +
           'Nenhum dado pessoal é coletado diretamente por nós. ' +
           'Ao clicar em "Aceitar", você concorda com o uso desses cookies. ' +
           '<a href="/privacidade/" class="consent-link">Política de Privacidade</a>' +
