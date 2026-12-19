@@ -569,6 +569,12 @@ ul, ol { list-style: none; }
   border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0,0,0,0.12);
 }
+/* No celular, as capturas ocupam a largura toda para ficarem legíveis. */
+@media (max-width: 600px) {
+  .game-screenshot {
+    width: 100%;
+  }
+}
 
 .game-screenshot-pair {
   display: flex;
