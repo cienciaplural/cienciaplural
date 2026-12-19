@@ -22,7 +22,7 @@ Site estático do Ciência Plural (cienciaplural.com.br): jogos educativos de Ci
 
 ## Como mudar o site
 
-- Toda mudança entra por pull request, num branch próprio. Não faça push nem merge na `main`: o merge acontece depois que a prévia é conferida no celular e no computador.
+- Toda mudança entra por pull request, num branch próprio. Não faça push direto na `main`. O merge é feito pelo Claude, e só depois que a responsável pelo site conferir a prévia no celular e no computador e aprovar a mudança.
 - Página de jogo nova segue a estrutura das páginas de jogo atuais; use uma delas como modelo.
 - Toda página nova ou alterada precisa de title e meta description únicos, um só h1, canonical sem www (`https://cienciaplural.com.br/...`), og:image de 1200×630 e Schema.org em JSON-LD.
 - Página nova ou alterada entra no `sitemap.xml` com o `lastmod` do dia.
