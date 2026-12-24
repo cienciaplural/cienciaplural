@@ -27,13 +27,13 @@
       s.async = true;
       document.head.appendChild(s);
       gtag('js', new Date());
-      gtag('config', 'G-09KM89GPY4', { 'ads_data_redaction': true });
+      gtag('config', 'G-09KM89GPY4', { 'ads_data_redaction': true, 'send_page_view': window.self === window.top });
     }
   })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>⚡ ENERGÓPOLIS — Luz para o Futuro</title>
-<meta name="description" content="Jogo educativo sobre fontes de energia - EF08CI01 - Ciência Plural">
+<meta name="description" content="Jogo de Ciências do 8º ano sobre fontes de energia elétrica, com a Lumi. BNCC EF08CI01. Ciência Plural.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -42,8 +42,8 @@
 :root{--bg-dark:#0a0e27;--bg-card:#111638;--bg-card-hover:#1a2048;--neon-blue:#00d4ff;--neon-green:#00ff88;--neon-amber:#ffb800;--neon-red:#ff4757;--neon-purple:#a855f7;--neon-pink:#ff6b9d;--text-primary:#f0f1fa;--text-secondary:#c5cbe8;--text-muted:#8a94c0;--glass:rgba(17,22,56,0.9);--glass-border:rgba(0,212,255,0.22);--radius:16px;--radius-sm:10px;--radius-xs:6px;--shadow-neon:0 0 20px rgba(0,212,255,0.15),0 0 60px rgba(0,212,255,0.05);--font-display:'Orbitron',sans-serif;--font-body:'Quicksand',sans-serif}
 html{font-size:16px;scroll-behavior:smooth}
 body{font-family:var(--font-body);color:var(--text-primary);background:var(--bg-dark);min-height:100vh;overflow-x:hidden;line-height:1.6}
-button{font-family:var(--font-body);cursor:pointer;border:none;outline:none}
-input{font-family:var(--font-body);outline:none}
+button{font-family:var(--font-body);cursor:pointer;border:none}
+input{font-family:var(--font-body)}
 .bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);background-size:60px 60px;animation:gridMove 20s linear infinite}
 @keyframes gridMove{to{background-position:60px 60px}}
 .bg-particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
@@ -137,31 +137,10 @@ input{font-family:var(--font-body);outline:none}
 .hint-btn:hover{background:rgba(168,85,247,.2);transform:translateY(-1px)}
 .hint-btn:disabled{opacity:.3;cursor:not-allowed}
 .hint-box{background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.25);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:14px;font-size:.87rem;color:#c9a4f7;animation:slideUp .3s ease;display:flex;gap:8px;align-items:flex-start}
-.scene-container{position:relative;width:100%;max-width:600px;aspect-ratio:16/12;border-radius:var(--radius);overflow:hidden;margin:12px auto;background:linear-gradient(180deg,#1a1a3e 0%,#2d1b4e 50%,#1a2848 100%);border:2px solid var(--glass-border)}
-.scene-item{position:absolute;font-size:clamp(1.5rem,4vw,2.2rem);cursor:pointer;transition:all .3s;z-index:2;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5));display:flex;flex-direction:column;align-items:center;gap:2px}
-.scene-item .item-label{font-size:.55rem;font-family:var(--font-body);font-weight:700;color:#e0e4f4;background:rgba(0,0,0,.8);padding:2px 7px;border-radius:4px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
-.scene-item:hover .item-label{opacity:1}
-.scene-item:hover{transform:scale(1.15);filter:drop-shadow(0 0 12px rgba(0,212,255,.5))}
-.scene-item.found{animation:bounceIn .4s ease;filter:drop-shadow(0 0 15px rgba(0,255,136,.6))!important;pointer-events:none}
-.scene-item.wrong-click{animation:shake .3s ease}
-.scene-item.dismissed{opacity:.25;pointer-events:none;filter:grayscale(1)!important}
-.scene-label{position:absolute;bottom:0;left:0;right:0;padding:8px;background:rgba(0,0,0,.8);font-size:.75rem;text-align:center;color:#d0d4e8;font-weight:600}
 .energy-meter{width:100%;max-width:400px;margin:12px auto}
 .meter-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.8rem}
 .meter-bar{height:18px;background:rgba(255,255,255,.05);border-radius:10px;overflow:hidden;border:1px solid var(--glass-border)}
 .meter-fill{height:100%;border-radius:10px;transition:width .8s ease;background:linear-gradient(90deg,var(--neon-red),var(--neon-amber),var(--neon-green))}
-.drag-zone{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0;min-height:50px}
-.drag-item{padding:9px 16px;border-radius:var(--radius-sm);background:rgba(17,22,56,0.95);border:2px solid rgba(0,212,255,0.3);font-size:.88rem;font-weight:700;cursor:pointer;transition:all .3s;user-select:none;color:#e8ecff}
-.drag-item:hover{border-color:var(--neon-blue);transform:scale(1.03)}
-.drag-item.selected-drag{border-color:var(--neon-blue);background:rgba(0,212,255,.08);box-shadow:0 0 15px rgba(0,212,255,.2)}
-.drag-item.placed{opacity:.3;cursor:default;pointer-events:none}
-.drop-target{min-height:100px;border:2px dashed rgba(0,212,255,0.35);border-radius:var(--radius);padding:12px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;transition:all .3s;cursor:pointer;background:rgba(0,0,0,0.15)}
-.drop-target:hover{border-color:rgba(0,212,255,.5)}
-.drop-target-label{font-family:var(--font-display);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;width:100%;font-weight:700}
-.drop-target-label.renewable{color:#33ffaa}.drop-target-label.non-renewable{color:#ff6b7a}
-.dropped-item{padding:6px 12px;border-radius:var(--radius-xs);font-size:.8rem;font-weight:700;animation:bounceIn .3s ease}
-.dropped-item.correct-drop{background:rgba(0,255,136,.18);border:1px solid rgba(0,255,136,.4);color:#66ffbb}
-.dropped-item.wrong-drop{background:rgba(255,71,87,.18);border:1px solid rgba(255,71,87,.4);color:#ff99a8;text-decoration:line-through}
 .strategy-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
 .strategy-card{background:var(--bg-card);border:2px solid var(--glass-border);border-radius:var(--radius-sm);padding:14px;text-align:center;cursor:pointer;transition:all .3s}
 .strategy-card:hover{border-color:var(--neon-blue);transform:translateY(-2px)}
@@ -204,9 +183,111 @@ input{font-family:var(--font-body);outline:none}
 .card{background:rgba(13,17,44,0.95);border:1px solid rgba(0,212,255,0.2);border-radius:var(--radius);padding:18px;width:100%;transition:all .3s}
 .mt-1{margin-top:8px}.mt-2{margin-top:16px}.mt-3{margin-top:24px}.mb-2{margin-bottom:16px}
 .text-center{text-align:center}.text-sm{font-size:.85rem}.text-muted{color:var(--text-secondary)}.hidden{display:none!important}
-@media(max-width:600px){.screen{padding:14px 14px 70px}.lumi-bubble{padding:14px;gap:10px;flex-direction:column;align-items:center;text-align:center}.lumi-avatar{width:40px;height:40px;font-size:1.2rem}.quiz-option{padding:12px 14px;font-size:.86rem}.strategy-grid{grid-template-columns:repeat(2,1fr);gap:6px}.strategy-card{padding:10px}.indicators{gap:4px}.indicator{padding:6px}.game-header{padding:8px 14px}.lesson-card{padding:16px}.scene-item{font-size:clamp(1.3rem,3.5vw,1.8rem)}}
+@media(max-width:600px){.screen{padding:14px 14px 70px}.lumi-bubble{padding:14px;gap:10px;flex-direction:column;align-items:center;text-align:center}.lumi-avatar{width:40px;height:40px;font-size:1.2rem}.quiz-option{padding:12px 14px;font-size:.86rem}.strategy-grid{grid-template-columns:repeat(2,1fr);gap:6px}.strategy-card{padding:10px}.indicators{gap:4px}.indicator{padding:6px}.game-header{padding:8px 14px}.lesson-card{padding:16px}}
 @media(max-width:380px){.strategy-grid{grid-template-columns:1fr}}
 
+/* ===== Leitura, teclado e contraste ===== */
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb800;outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.btn-primary{background:linear-gradient(135deg,#0050d8,#0074bd)}
+.btn-success{background:linear-gradient(135deg,#00c266,var(--neon-green));color:#04211a}
+.btn-primary:disabled,.btn-success:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.quiz-option:disabled{opacity:1}
+.quiz-option .opt-text{flex:1;min-width:0}
+.quiz-option .marca{display:block;font-size:.78rem;font-weight:700;margin-top:2px}
+.quiz-option.correct .marca{color:#66ffbb}.quiz-option.wrong .marca{color:#ffb3bd}
+.quiz-option.apagada{border-color:rgba(197,203,232,.2);color:#b4bbdb}
+.feedback.wrong{color:#ffc2cb}
+.feedback p+p{margin-top:8px}
+.hint-btn{color:#cfa6ff}.hint-btn:disabled{opacity:.6}
+.hint-box{color:#dcc4fb}
+.lumi-text .btn-sm{margin-top:10px}
+.lesson-card-title{font-size:.85rem;letter-spacing:.3px;color:#66e0ff;line-height:1.5}
+.lesson-card-body{color:#dde2f5;font-size:.98rem}
+.lesson-card-highlight{font-size:.92rem}
+.lesson-card-example{font-size:.92rem}
+.header-phase{font-size:.7rem;letter-spacing:.5px}
+.sound-toggle{position:static;width:38px;height:38px;font-size:1rem;flex-shrink:0;color:#fff}
+.header-btn{background:rgba(0,212,255,.1);border:1px solid rgba(0,212,255,.35);color:#cdf3ff;border-radius:18px;padding:7px 13px;font-size:.82rem;font-weight:700;flex-shrink:0}
+.quiz-progress{color:var(--text-secondary);margin-bottom:14px}
+.regra{font-size:.88rem;color:var(--text-secondary);margin-top:4px}
+.fases-lista{width:100%;max-width:500px;list-style:none;margin:4px 0 8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fases-lista li{background:rgba(0,212,255,.05);border:1px solid rgba(0,212,255,.18);border-radius:var(--radius-sm);padding:9px 12px;font-size:.86rem;line-height:1.4;color:var(--text-primary)}
+.fases-lista b{display:block;color:var(--neon-amber);font-size:.78rem}
+.retomada{width:100%;max-width:500px;margin:10px 0;text-align:center}
+.retomada p{font-size:.92rem;margin-bottom:12px;color:var(--text-primary)}
+.linha-botoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+/* casa */
+.casa{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px;border-radius:var(--radius);background:linear-gradient(180deg,#1a1a3e 0%,#2d1b4e 50%,#1a2848 100%);border:2px solid var(--glass-border);margin:12px 0}
+.junto{white-space:nowrap}.quadro caption small{font-weight:500;color:var(--text-secondary)}
+.objeto{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;min-height:84px;padding:9px 3px;border-radius:var(--radius-sm);background:rgba(10,14,39,.72);border:2px solid rgba(0,212,255,.2);color:#eef0fc;font-size:.8rem;font-weight:700;line-height:1.2;text-align:center;overflow-wrap:break-word}
+.objeto .emoji{font-size:1.75rem;line-height:1.2}
+.objeto .estado{font-size:.75rem;line-height:1.1}
+.objeto:hover{border-color:var(--neon-blue)}
+.objeto.sim{border-color:var(--neon-green);background:rgba(0,255,136,.12)}.objeto.sim .estado{color:#66ffbb}
+.objeto.nao{border-style:dashed;border-color:rgba(197,203,232,.45)}.objeto.nao .estado{color:#ffc2cb}
+/* classificação */
+.fontes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.fonte{padding:10px 8px;border-radius:var(--radius-sm);background:rgba(17,22,56,.95);border:2px solid rgba(0,212,255,.3);color:#eef0fc;font-size:.88rem;font-weight:700;line-height:1.3}
+.fonte[aria-pressed="true"]{border-color:var(--neon-amber);background:rgba(255,184,0,.14)}
+.grupos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.grupo-btn{width:100%;padding:12px 8px;border-radius:var(--radius-sm);font-size:.95rem;font-weight:700;background:rgba(0,0,0,.25);border:2px dashed rgba(0,212,255,.5);color:#eef0fc}
+.grupo-btn:disabled{opacity:.6;cursor:default}
+.grupo ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.grupo li{padding:6px 10px;border-radius:var(--radius-xs);font-size:.84rem;font-weight:700;background:rgba(0,212,255,.09);border:1px solid rgba(0,212,255,.3);line-height:1.35}
+.grupo li small{display:block;font-weight:600;color:var(--neon-amber);font-size:.76rem}
+/* simulador */
+button.strategy-card{color:var(--text-primary);width:100%}
+button.strategy-card .detail{font-size:.8rem}
+button.strategy-card .cost{font-size:.72rem}
+button.strategy-card[aria-pressed="true"]{border-color:var(--neon-green);background:rgba(0,255,136,.09)}
+.estado-cartao{font-size:.78rem;font-weight:700;color:#66ffbb;min-height:1.2em}
+.quadro{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+.quadro caption{text-align:left;font-weight:700;margin-bottom:6px;color:#66e0ff;font-size:.92rem}
+.quadro th,.quadro td{border:1px solid rgba(0,212,255,.22);padding:7px 6px;text-align:center;line-height:1.3}
+.quadro th[scope="row"]{text-align:left;font-weight:700}
+.quadro thead th{background:rgba(0,212,255,.1)}
+.painel{background:rgba(13,17,44,.95);border:1px solid rgba(0,212,255,.25);border-radius:var(--radius);padding:14px;margin:12px 0}
+.painel h3{font-size:1rem;margin-bottom:6px;color:#fff}
+.painel p{font-size:.92rem;color:var(--text-secondary)}
+.painel p+p{margin-top:8px}
+.rolagem{overflow-x:auto}
+.alerta{color:#ffd166!important;font-weight:700}
+details.painel summary{cursor:pointer;font-weight:700;color:#66e0ff;font-size:.93rem}
+.fala{border-left:3px solid var(--neon-amber);padding:8px 14px;margin:10px 0;color:#eef0fc;font-size:.95rem}
+.fala b{color:var(--neon-amber)}
+.escolha{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.escolha button{padding:11px 14px;border-radius:var(--radius-sm);text-align:left;background:rgba(15,19,48,.95);border:2px solid rgba(0,212,255,.25);color:#eaecfa;font-size:.92rem;font-weight:600}
+.escolha button[aria-pressed="true"]{border-color:var(--neon-green);background:rgba(0,255,136,.1)}
+textarea.nota{width:100%;min-height:80px;border-radius:var(--radius-sm);background:var(--bg-card);border:2px solid var(--glass-border);color:var(--text-primary);font-family:var(--font-body);font-size:1rem;padding:10px}
+/* revisão, cartões e certificado */
+.revisao{text-align:left;max-width:640px;margin:16px auto}
+.revisao h3{font-size:1rem;margin-bottom:8px}
+.revisao details{background:rgba(13,17,44,.95);border:1px solid rgba(0,212,255,.22);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:8px;font-size:.92rem;color:#dde2f5}
+.revisao summary{cursor:pointer;font-weight:700;color:#fff;line-height:1.5}
+.revisao details p{margin-top:8px}
+dialog{margin:auto;width:min(720px,94vw);max-height:88vh;border:2px solid rgba(0,212,255,.4);border-radius:var(--radius);background:var(--bg-dark);color:var(--text-primary);padding:16px;overflow:auto}
+dialog::backdrop{background:rgba(4,6,20,.8)}
+.dialog-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.dialog-topo h2{font-size:1.1rem}
+.certificate .cert-header{letter-spacing:3px}
+.cert-learned{background:rgba(0,212,255,.05)}
+.cert-learned-title{font-size:.85rem;color:var(--text-secondary)}
+.cert-learned-item{font-size:.9rem;color:#dde2f5;align-items:flex-start}
+.cert-message,.cert-footer{color:var(--text-secondary)}
+.cert-footer{font-size:.78rem}
+.cert-name{overflow-wrap:anywhere}
+@media(max-width:600px){.lumi-bubble{flex-direction:row;text-align:left;align-items:flex-start}.quiz-option{font-size:.92rem}.lesson-nav{flex-wrap:wrap}.btn-lg{padding:16px 28px}.casa{padding:6px;gap:5px}.objeto{font-size:.72rem;padding:8px 0}.quadro{font-size:.82rem}.quadro th,.quadro td{padding:6px 4px}.fontes{grid-template-columns:repeat(2,1fr)}.game-header{gap:8px}.header-phase{white-space:normal;line-height:1.35}}
+@media(max-width:380px){.strategy-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:330px){.strategy-grid{grid-template-columns:1fr}.casa{grid-template-columns:repeat(2,1fr)}.fases-lista,.grupos{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.bg-particles{display:none}}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{display:block}
+.title-subtitle{font-size:clamp(.8rem,2vw,1rem)}.lumi-name,.header-phase,.phase-number{font-size:.76rem}.certificate .cert-header{font-size:.8rem}
+@media(max-width:330px){.screen{padding-left:8px;padding-right:8px}body{overflow-wrap:anywhere;hyphens:auto}.card,.painel,.lumi-bubble,.lesson-card,.feedback{padding:10px}.quiz-option{padding:10px 8px;gap:8px}.feedback{flex-direction:column;gap:4px}.phase-intro,.phase-results{padding:16px 0}}
+@media(min-width:601px){.strategy-grid{grid-template-columns:repeat(3,1fr)}}
+.quadro{overflow-wrap:normal;hyphens:manual}
+@media(max-width:330px){.header-phase{display:none}.game-header{justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -218,69 +299,75 @@ input{font-family:var(--font-body);outline:none}
 <!-- Cabeçalho do jogo (aparece durante as fases) -->
 <header class="game-header" id="gameHeader">
   <div class="header-phase" id="headerPhase">FASE 1</div>
+  <button type="button" class="header-btn" id="btnCartoes">📚 Cartões</button>
+  <button type="button" class="sound-toggle" id="soundToggle" aria-label="Som ligado. Toque para desligar">🔊</button>
   <div class="header-score">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
-    <span id="headerScore">0</span>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg>
+    <span id="headerScore">0</span><span class="so-leitor">pontos</span>
   </div>
 </header>
 
-<!-- Botão de som -->
-<button class="sound-toggle" id="soundToggle" title="Som">🔊</button>
+<!-- Cartões já lidos -->
+<dialog id="dlgCartoes" aria-labelledby="dlgTitulo"><div class="dialog-topo"><h2 id="dlgTitulo">Cartões para rever</h2><button type="button" class="btn btn-primary btn-sm" id="btnFechar">Fechar</button></div><p class="text-sm text-muted mb-2">Rever um cartão não gasta dica nem tira pontos.</p><div id="listaCartoes"></div></dialog>
 
-<!-- ============================================ -->
-<!-- TELA DE ABERTURA (CORRIGIDA conforme GDD)    -->
-<!-- ============================================ -->
+<!-- Tela de abertura -->
+<main>
 <div class="screen active screen-title" id="screenTitle">
-  <div class="title-bolt">⚡</div>
+  <div class="title-bolt" aria-hidden="true">⚡</div>
   <h1 class="title-logo">ENERGÓPOLIS</h1>
   <p class="title-subtitle">Luz para o Futuro</p>
 
-  <!-- Sinopse narrativa (texto exato do GDD) -->
-  <div class="synopsis-box">
-    A cidade de Energópolis sofreu um grande apagão e precisa de alguém para reconstruir sua matriz de energia. Descubra de onde vem a eletricidade, investigue fontes renováveis e não renováveis, analise seus impactos e projete o futuro energético da cidade!
-  </div>
-
-  <!-- Diálogo da Lumi (texto exato do GDD) -->
   <div class="lumi-container">
     <div class="lumi-bubble">
-      <div class="lumi-avatar">💡</div>
+      <div class="lumi-avatar" aria-hidden="true">💡</div>
       <div class="lumi-text">
         <div class="lumi-name">LUMI</div>
-        Olá! Eu sou a <strong>Lumi</strong>, sua companheira nessa aventura energética! São <em>4 fases</em> até reacender Energópolis. Cada acerto recarrega minha bateria e nos aproxima da solução. Pronto(a) pra essa missão?
+        Oi! Eu sou a <strong>Lumi</strong>. A luz da escola se apagou, mas ainda ouço música saindo de um celular. Como isso é possível? Ajude o Conselho Jovem a descobrir de onde vem a eletricidade e a planejar o futuro de Energópolis. Vamos investigar, comparar e rever uma decisão.
       </div>
     </div>
   </div>
 
-  <!-- Seção "Você vai aprender" (texto exato do GDD) -->
   <div class="learn-list">
-    <div class="learn-item"><span>✦</span><span>O que é energia e como ela se transforma no dia a dia</span></div>
-    <div class="learn-item"><span>✦</span><span>De onde vem a energia elétrica — da usina até sua casa</span></div>
-    <div class="learn-item"><span>✦</span><span>Classificar fontes de energia em renováveis e não renováveis</span></div>
-    <div class="learn-item"><span>✦</span><span>Analisar impactos ambientais e sociais de cada fonte</span></div>
-    <div class="learn-item"><span>✦</span><span>Tomar decisões estratégicas para montar uma matriz energética sustentável</span></div>
+    <p class="text-sm text-muted">Nesta missão, você vai:</p>
+    <div class="learn-item"><span aria-hidden="true">✦</span><span>Identificar o que usa eletricidade</span></div>
+    <div class="learn-item"><span aria-hidden="true">✦</span><span>Explicar uma transformação de energia</span></div>
+    <div class="learn-item"><span aria-hidden="true">✦</span><span>Classificar fontes pelo tempo de reposição</span></div>
+    <div class="learn-item"><span aria-hidden="true">✦</span><span>Comparar impactos das usinas</span></div>
+    <div class="learn-item"><span aria-hidden="true">✦</span><span>Defender uma escolha com dados</span></div>
   </div>
+  <ol class="fases-lista">
+    <li><b>Fase 1</b>O Grande Apagão</li><li><b>Fase 2</b>Investigando as Fontes</li><li><b>Fase 3</b>O Preço da Energia</li><li><b>Fase 4</b>Energópolis do Futuro</li>
+  </ol>
 
-  <!-- Campo de nome -->
   <div class="name-input-group">
-    <label for="playerName">Digite seu nome para começar:</label>
-    <input type="text" id="playerName" class="name-input" placeholder="Seu nome aqui..." maxlength="30" autocomplete="off">
+    <label for="playerName">Seu nome ou o apelido da equipe (opcional):</label>
+    <input type="text" id="playerName" class="name-input" placeholder="Ex.: Equipe Faísca" maxlength="30" autocomplete="off">
   </div>
 
-  <!-- Botão CTA -->
-  <button class="btn btn-primary btn-lg btn-block mt-2" id="btnStart" disabled>🚀 INICIAR MISSÃO</button>
+  <div class="retomada card hidden" id="retomada">
+    <p id="retomadaTexto"></p>
+    <div class="linha-botoes">
+      <button type="button" class="btn btn-success btn-sm" id="btnRetomar">▶ Retomar nesta equipe</button>
+      <button type="button" class="btn btn-primary btn-sm" id="btnNova">Nova equipe</button>
+      <button type="button" class="btn btn-outline btn-sm" id="btnApagar">Apagar meu progresso</button>
+    </div>
+  </div>
+  <p class="text-sm" id="avisoApagado" role="status"></p>
+  <button type="button" class="btn btn-primary btn-lg btn-block mt-2" id="btnStart">🚀 INICIAR MISSÃO</button>
+  <p class="text-sm text-muted mt-2" style="text-align:center;max-width:450px">O jogo guarda neste aparelho o ponto em que você parou. O nome não é guardado.</p>
 
-  <!-- Rodapé informativo (texto exato do GDD) -->
-  <p class="text-sm text-muted mt-3" style="text-align:center;max-width:450px">
+  <p class="text-sm text-muted mt-2" style="text-align:center;max-width:450px">
     Jogo educativo — BNCC EF08CI01 • SAEB: E1A4, E1C3, E1C10<br>
     Fontes e tipos de energia • 8º ano • Ciência Plural
   </p>
 </div>
 
 <!-- Telas do jogo -->
-<div class="screen" id="screenPhaseIntro"><div class="phase-intro" id="phaseIntroContent"></div></div>
-<div class="screen" id="screenGameplay"><div class="quiz-container" id="gameplayArea"></div></div>
-<div class="screen" id="screenPhaseResults"><div class="phase-results" id="phaseResultsContent"></div></div>
-<div class="screen" id="screenCertificate"><div class="certificate" id="certificateContent"></div></div>
+<div class="screen" id="screenPhaseIntro"><div class="phase-intro" id="phaseIntroContent" tabindex="-1"></div></div>
+<div class="screen" id="screenGameplay"><div class="quiz-container" id="gameplayArea" tabindex="-1"></div></div>
+<div class="screen" id="screenPhaseResults"><div class="phase-results" id="phaseResultsContent" tabindex="-1"></div></div>
+<div class="screen" id="screenCertificate"><div id="certLumi" style="width:100%;max-width:650px"></div><div class="certificate" id="certificateContent" tabindex="-1"></div><div id="certDepois"></div></div>
+</main>
 
 <script>
 // ============================================
@@ -291,491 +378,237 @@ const SFX={ctx:null,on:true,init(){try{this.ctx=new(window.AudioContext||window.
 // Partículas de fundo
 (function(){const c=document.getElementById('particles');for(let i=0;i<18;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.animationDelay=Math.random()*8+'s';c.appendChild(p)}})();
 
-// ============================================
-// MOTOR DO JOGO (CORRIGIDO)
-// ============================================
+// ===== MOTOR DO JOGO =====
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mistura=v=>{const a=v.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const lista=v=>v.length<2?v.join(''):v.slice(0,-1).join(', ')+' e '+v[v.length-1];
 const G={
-name:'',phase:0,step:0,score:0,
-ps:[0,0,0,0],        // pontuação por fase
-pm:[150,280,200,350], // pontuação máxima por fase
-hints:0,mh:10,        // 10 dicas globais
-phases: [{"id": 1, "title": "O Grande Apagão", "subtitle": "Introdução e Contextualização", "emoji": "🔦", "description": "Energópolis está no escuro! Descubra o que é energia, onde ela está no dia a dia e de onde ela vem.", "openingDialogue": "Vamos lá, {name}! Energópolis está no escuro e eu tô sem bateria... 🔋", "closingDialogue": "Minha bateria está recarregando, {name}! Agora que você entende o que é energia e de onde ela vem, precisamos ir mais fundo. Energópolis não pode reconstruir sua matriz às cegas — temos que investigar cada fonte e descobrir quais são renováveis e quais vão se esgotar. Próxima parada: o Centro de Pesquisa Energética! 🔍", "steps": [{"type": "lesson", "lumiText": "Antes de sair caçando energia por aí, vamos entender <strong>o que é energia</strong>? Vem comigo! 👇", "cards": [{"icon": "⚡", "color": "amber", "title": "O QUE É ENERGIA?", "body": "No dia a dia, energia é o que faz tudo funcionar: a luz que ilumina sua sala, o calor que esquenta a comida, o movimento do ônibus que te leva à escola. Em ciências, definimos energia como a <strong>capacidade de realizar trabalho</strong> — ou seja, de provocar transformações como movimento, aquecimento ou iluminação.", "highlight": "Energia não se cria nem se destrói — ela se transforma de uma forma para outra. Esse é o princípio da conservação de energia."}, {"icon": "🔄", "color": "blue", "title": "FORMAS DE ENERGIA", "body": "A energia se manifesta de diferentes formas: <strong>cinética</strong> (energia do movimento — um carro andando), <strong>térmica</strong> (energia do calor — uma panela no fogão), <strong>luminosa</strong> (energia da luz — o sol iluminando), <strong>sonora</strong> (energia do som — música tocando) e <strong>elétrica</strong> (energia da eletricidade — o que sai da tomada). O mais interessante: <strong>uma forma pode se transformar em outra!</strong>", "example": "Lâmpada (elétrica → luminosa + térmica), celular tocando música (elétrica → sonora), secador de cabelo (elétrica → térmica + cinética)."}, {"icon": "🔌", "color": "green", "title": "ENERGIA ELÉTRICA", "body": "A <strong>energia elétrica</strong> é a forma de energia mais utilizada nas casas, escolas e cidades porque pode ser facilmente convertida em outras formas: luz (lâmpadas), movimento (ventiladores), calor (chuveiro), som (caixas de som). No Brasil, mais de <strong>99% das residências</strong> têm acesso à rede elétrica. Mas de onde vem toda essa energia?", "highlight": "A eletricidade não surge na tomada — ela é gerada em usinas, percorre centenas de quilômetros por fios de alta tensão e só então chega à sua casa."}]}, {"type": "scene", "lumiText": "Agora que você sabe o que é energia elétrica, vamos testar! Estamos numa casa em Energópolis com 16 objetos. <strong>Encontre os 8 que precisam de energia elétrica</strong> para funcionar! Cada acerto recarrega minha bateria!", "hint": "Objetos elétricos precisam ser ligados na tomada, ter bateria ou ser carregados.", "sceneItems": [{"emoji": "💡", "x": "44%", "y": "2%", "label": "Lâmpada", "electric": true, "feedback": "Acertou! A lâmpada transforma energia elétrica em luz (energia luminosa) e calor (energia térmica). Sem eletricidade, nada de iluminação!"}, {"emoji": "📺", "x": "8%", "y": "22%", "label": "TV", "electric": true, "feedback": "Isso! A TV transforma energia elétrica em imagem (luminosa) e som (sonora). Precisa estar ligada na tomada ou conectada à rede para funcionar."}, {"emoji": "📱", "x": "52%", "y": "35%", "label": "Celular", "electric": true, "feedback": "Muito bem! O celular funciona com bateria recarregável — e recarregar é usar energia elétrica. Sem carga, ele é só um peso de bolso!"}, {"emoji": "💻", "x": "72%", "y": "8%", "label": "Notebook", "electric": true, "feedback": "Acertou! O notebook tem bateria interna, mas precisa ser carregado na tomada. Transforma energia elétrica em luz da tela, som e processamento."}, {"emoji": "🎮", "x": "28%", "y": "48%", "label": "Videogame", "electric": true, "feedback": "Isso! O videogame precisa de energia elétrica para processar gráficos, emitir som e se conectar à TV. Sem eletricidade, nenhuma fase começa!"}, {"emoji": "🔌", "x": "88%", "y": "42%", "label": "Ventilador", "electric": true, "feedback": "Muito bem! O ventilador transforma energia elétrica em movimento das pás (cinética) e barulho do motor (sonora). Clássico exemplo de transformação!"}, {"emoji": "🎧", "x": "4%", "y": "58%", "label": "Fone Bluetooth", "electric": true, "feedback": "Acertou! Apesar de ser sem fio, o fone Bluetooth tem bateria interna que precisa ser carregada com energia elétrica. Sem carga, silêncio total!"}, {"emoji": "🖨️", "x": "58%", "y": "58%", "label": "Impressora", "electric": true, "feedback": "Isso! A impressora precisa de energia elétrica para aquecer o toner ou movimentar o cartucho, alimentar o papel e processar os dados recebidos."}, {"emoji": "🔪", "x": "70%", "y": "35%", "label": "Faca", "electric": false, "feedback": "A faca não usa eletricidade — funciona pela força mecânica de quem a utiliza. Não tem motor, bateria nem circuito elétrico."}, {"emoji": "🪑", "x": "34%", "y": "22%", "label": "Cadeira", "electric": false, "feedback": "A cadeira é um objeto passivo — apenas sustenta o peso de quem senta. Não precisa de energia elétrica para cumprir sua função."}, {"emoji": "🏺", "x": "18%", "y": "42%", "label": "Vaso de planta", "electric": false, "feedback": "O vaso de planta não consome eletricidade. A planta usa energia solar (fotossíntese) para viver, mas o vaso em si é apenas um recipiente."}, {"emoji": "🧹", "x": "90%", "y": "62%", "label": "Vassoura", "electric": false, "feedback": "A vassoura funciona com a força dos seus braços (energia mecânica humana). Diferente do aspirador de pó, ela não precisa de eletricidade!"}, {"emoji": "📚", "x": "4%", "y": "8%", "label": "Livros", "electric": false, "feedback": "Livros não precisam de energia elétrica — a 'energia' deles é o conhecimento! Diferente de um e-reader, o livro físico funciona sem bateria."}, {"emoji": "🥄", "x": "82%", "y": "22%", "label": "Colher", "electric": false, "feedback": "A colher é um utensílio simples que funciona com o movimento da sua mão. Sem motor, sem fio, sem bateria — pura mecânica humana."}, {"emoji": "🪣", "x": "22%", "y": "68%", "label": "Balde", "electric": false, "feedback": "O balde apenas armazena e transporta líquidos pela ação humana. Não tem nenhum componente elétrico — diferente de uma lavadora de roupas!"}, {"emoji": "🧺", "x": "64%", "y": "68%", "label": "Cesto de roupa", "electric": false, "feedback": "O cesto serve para guardar e transportar roupas — tudo na força dos braços. Quem precisa de eletricidade é a máquina de lavar, não o cesto!"}]}, {"type": "lesson", "lumiText": "Ótimo trabalho! Agora vamos investigar: <strong>de onde vem essa energia?</strong> 🤔", "cards": [{"icon": "🏭", "color": "blue", "title": "USINAS DE ENERGIA", "body": "A energia elétrica que usamos é produzida em <strong>usinas de geração</strong>. Cada tipo de usina utiliza um recurso diferente: <strong>hidrelétricas</strong> usam a força da água represada; <strong>termelétricas</strong> queimam combustíveis como gás, carvão ou petróleo; <strong>eólicas</strong> captam a força do vento; <strong>solares</strong> convertem a luz do sol; <strong>nucleares</strong> usam a energia liberada pela fissão do urânio. Todas elas, no final, fazem turbinas ou geradores produzirem eletricidade.", "highlight": "Apesar de usarem recursos diferentes, o princípio é parecido: transformar energia de uma fonte natural em energia elétrica."}, {"icon": "🔋", "color": "green", "title": "FONTES DE ENERGIA", "body": "<strong>Fonte de energia</strong> é o recurso da natureza de onde se extrai energia. A água dos rios, o vento, a luz solar, o petróleo, o carvão mineral e o urânio são exemplos de fontes. É importante não confundir a <strong>fonte</strong> (o recurso) com a <strong>usina</strong> (a estrutura que transforma esse recurso em eletricidade).", "example": "Analogia: a fonte é como o ingrediente (farinha, ovos) e a usina é como o forno que transforma o ingrediente em bolo. Sem a fonte, a usina não funciona!"}, {"icon": "🔌", "color": "amber", "title": "DA USINA ATÉ SUA CASA", "body": "A eletricidade percorre um longo caminho até chegar à sua tomada. Primeiro, sai da usina por <strong>linhas de transmissão de alta tensão</strong> — a voltagem é altíssima (até 765.000 volts!) para reduzir perdas no caminho. Depois, passa por <strong>subestações</strong> que reduzem essa tensão para níveis seguros. Por fim, a <strong>rede de distribuição</strong> leva a energia até as casas, escolas e empresas, onde chega em 127V ou 220V.", "highlight": "Caminho: Usina → Linhas de transmissão (alta tensão) → Subestação (reduz voltagem) → Rede de distribuição → Sua casa (127V ou 220V)"}]}, {"type": "quiz", "lumiText": "Hora de testar! Vamos ver se você entendeu os conceitos que estudamos.", "hint": "Pense: energia existe apenas na eletricidade ou está presente em outras situações do dia a dia, como o movimento e o calor?", "question": "Durante o estudo sobre energia, você aprendeu que esse conceito é fundamental na ciência. Assinale a alternativa que apresenta a melhor definição de energia:", "options": ["É a força que existe nos aparelhos eletrônicos e nas tomadas, sendo exclusiva desses equipamentos.", "É a capacidade de realizar trabalho, ou seja, de produzir transformações como movimento, calor ou luz.", "É o mesmo que eletricidade, já que todas as formas de energia são elétricas.", "É um tipo de matéria invisível que pode ser pesada e medida com instrumentos como balanças."], "correct": 1, "feedbacks": ["❌ Energia não existe apenas em aparelhos eletrônicos. Ela está em toda parte: no sol que aquece, no vento que sopra, no alimento que você come. Eletricidade é apenas uma das muitas formas de energia.", "✅ Perfeito! Energia é a capacidade de realizar trabalho — provocar transformações como movimento, aquecimento, iluminação ou produção de som. Ela existe em várias formas, não apenas como eletricidade!", "❌ Eletricidade é apenas uma das formas de energia. Existem também a cinética (movimento), térmica (calor), luminosa (luz), sonora (som), entre outras. Dizer que toda energia é elétrica é como dizer que toda fruta é banana!", "❌ Energia não é matéria — não tem massa e não pode ser pesada. Energia é uma grandeza que se manifesta como capacidade de produzir transformações. Matéria ocupa espaço e tem massa; energia, não."]}, {"type": "quiz", "lumiText": "Agora sobre a origem da energia que você usa em casa...", "hint": "A energia não surge na tomada — é produzida em um lugar específico e transportada até as residências.", "question": "Quando você liga um eletrodoméstico na tomada, a energia elétrica que ele utiliza foi produzida:", "options": ["Dentro do próprio aparelho, por meio de um gerador interno que produz eletricidade sob demanda.", "Em usinas de geração, como hidrelétricas e termelétricas, sendo transportada por linhas de transmissão.", "Nos postes de luz da rua, que fabricam eletricidade e distribuem para as casas.", "Nas subestações do bairro, que são responsáveis por criar a energia do zero."], "correct": 1, "feedbacks": ["❌ Eletrodomésticos não geram energia — eles consomem energia que vem de fora. A eletricidade chega pela fiação da casa, que está conectada à rede de distribuição. Apenas geradores portáteis produzem sua própria energia, e não são eletrodomésticos comuns.", "✅ Isso! A energia é gerada em usinas (hidrelétricas, termelétricas, eólicas, solares) e transportada por linhas de transmissão até as subestações, e de lá para sua casa pela rede de distribuição.", "❌ Os postes de luz apenas sustentam os fios que transportam a energia — não fabricam eletricidade. A energia já vem pronta das usinas, percorre longas distâncias por linhas de transmissão e os postes são parte da rede de distribuição local.", "❌ Subestações não criam energia. A função delas é reduzir a tensão (voltagem) da eletricidade que chega das linhas de transmissão em alta tensão, tornando-a segura para uso doméstico. A geração acontece nas usinas."]}, {"type": "quiz", "lumiText": "E sobre fontes de energia — vamos ver se ficou claro:", "hint": "Pense na diferença entre o ingrediente que vai ao forno e o forno em si. Qual deles é a \"fonte\"?", "question": "Ao estudar as usinas, vimos que cada uma utiliza um recurso diferente para gerar eletricidade. Em ciências, chamamos esse recurso de \"fonte de energia\". Assinale o que melhor define esse conceito:", "options": ["É o equipamento usado para transportar energia, como fios e cabos elétricos.", "É o recurso natural utilizado para gerar energia, como a água dos rios, o vento e a luz solar.", "É o nome técnico dado às tomadas e interruptores de uma residência.", "É a energia já transformada que chega pronta para uso nas residências."], "correct": 1, "feedbacks": ["❌ Fios e cabos são meios de transporte da energia, não fontes. Fonte é o recurso natural de onde se extrai a energia. Seria como confundir o caminhão-tanque (transporte) com o poço de petróleo (fonte).", "✅ Mandou bem! Fonte de energia é o recurso natural de onde se extrai energia: água (hidrelétrica), vento (eólica), sol (solar), petróleo e carvão (termelétrica), urânio (nuclear). A fonte é o \"ingrediente\" — a usina é o \"forno\".", "❌ Tomadas e interruptores são pontos de acesso à energia elétrica — permitem que você conecte aparelhos à rede. Mas a fonte é o recurso natural (água, vento, sol, petróleo) que foi usado lá na usina para gerar essa energia.", "❌ Isso descreve a energia elétrica que chega pela rede de distribuição, não a fonte. A fonte é o recurso de origem: a água do rio, o vento, a luz solar, o carvão. A energia que chega à casa é o produto final, não a fonte."]}, {"type": "quiz", "lumiText": "Vamos ver se você entendeu as transformações de energia na prática:", "hint": "O ventilador é ligado na tomada. Pense no que você percebe quando ele está funcionando: o que seus olhos veem e seus ouvidos ouvem?", "question": "Ao ligar um ventilador na tomada, ele começa a girar e produz um barulho característico. Nesse processo, a principal transformação de energia que ocorre é:", "options": ["Energia térmica em energia cinética, pois o calor faz as pás girarem.", "Energia elétrica em energia cinética (movimento das pás) e energia sonora (barulho do motor).", "Energia sonora em energia elétrica, pois o barulho gera eletricidade.", "Energia luminosa em energia cinética, pois a luz movimenta o motor."], "correct": 1, "feedbacks": ["❌ O ventilador não funciona por calor. É a energia elétrica da tomada que alimenta o motor e faz as pás girarem. Em termelétricas, o calor movimenta turbinas — mas no ventilador da sua casa, a fonte é a eletricidade, não o calor.", "✅ Isso! O ventilador recebe energia elétrica da tomada e a transforma em cinética (movimento das pás) e sonora (vibração do motor). É a conservação de energia em ação!", "❌ A transformação está invertida. O barulho é consequência do funcionamento do motor, não causa. A sequência real é: energia elétrica → cinética + sonora. O som não gera eletricidade no ventilador.", "❌ A luz não movimenta o motor do ventilador. Painéis solares convertem luz em eletricidade, mas o ventilador recebe energia elétrica da tomada, não energia luminosa. Luz e eletricidade são formas diferentes de energia."]}, {"type": "quiz", "lumiText": "Uma reflexão sobre o apagão de Energópolis — pense nas consequências reais:", "hint": "Se tudo para sem energia — hospitais, geladeiras, semáforos — o que isso revela sobre a sociedade?", "question": "Com o apagão em Energópolis, hospitais ficaram sem equipamentos, semáforos pararam, alimentos estragaram nas geladeiras e as escolas suspenderam aulas. Diante dessa situação, é correto concluir que:", "options": ["A energia elétrica é importante principalmente para atividades de entretenimento, lazer e comunicação digital.", "A sociedade moderna depende fortemente da energia elétrica para atividades essenciais como saúde, educação e alimentação.", "Apenas os grandes centros urbanos são afetados por apagões, pois comunidades rurais praticamente não utilizam energia.", "A dependência de energia é um problema exclusivamente recente, que não existia antes do início do século XXI."], "correct": 1, "feedbacks": ["❌ Entretenimento é apenas uma parcela. O apagão mostrou que saúde (hospitais sem equipamentos), alimentação (geladeiras desligadas), transporte (semáforos parados) e educação (escolas fechadas) dependem da eletricidade. São necessidades essenciais, não lazer.", "✅ Isso mesmo! A sociedade moderna depende da energia elétrica para quase tudo: equipamentos hospitalares, conservação de alimentos, comunicação, transporte público, sistemas bancários e educação. Um apagão prolongado pode colocar vidas em risco.", "❌ Comunidades rurais também usam energia elétrica — para iluminação, conservação de alimentos, bombeamento de água e comunicação. No Brasil, mais de 99% das residências (urbanas e rurais) têm acesso à rede elétrica. Um apagão afeta todos.", "❌ A dependência da eletricidade começou a crescer desde o final do século XIX, com a invenção da lâmpada elétrica e a eletrificação das cidades. Ao longo do século XX, hospitais, indústrias e transportes já eram profundamente dependentes. Não é um fenômeno recente."]}]}, {"id": 2, "title": "Investigando as Fontes", "subtitle": "Nível Básico — Classificação", "emoji": "🔍", "description": "Investigue as fontes de energia do Brasil e aprenda a classificá-las.", "openingDialogue": "Recarreguei graças a você, {name}! Bem-vindo(a) ao Centro de Pesquisa. Vamos investigar DE ONDE vem a energia! 🔍", "closingDialogue": "Agora sabemos classificar as fontes — mas será que basta escolher as renováveis e pronto? Não é tão simples assim, {name}. Toda fonte de energia tem um preço — e não falo só de dinheiro. Impactos no meio ambiente, na saúde das pessoas, nas comunidades... Vamos para o Observatório de Impactos e analisar o lado que ninguém gosta de mostrar. ⚖️", "steps": [{"type": "lesson", "lumiText": "As fontes de energia se dividem em dois grandes grupos. Estude cada card com atenção — você vai precisar dessas informações! 📖", "cards": [{"icon": "♻️", "color": "green", "title": "FONTES RENOVÁVEIS", "body": "Fontes renováveis são aquelas que a natureza <strong>repõe continuamente</strong> em um prazo curto (dias, meses ou poucos anos). O sol nasce todo dia, o vento sopra constantemente, os rios seguem correndo e as plantas voltam a crescer. Por isso, essas fontes <strong>não se esgotam</strong> com o uso, desde que sejam bem gerenciadas. Geralmente causam menos impactos ambientais que as não renováveis.", "example": "Principais fontes renováveis: solar (luz do sol), eólica (força do vento), hidráulica (movimento da água), biomassa (matéria orgânica como bagaço de cana) e geotérmica (calor interno da Terra)."}, {"icon": "⛽", "color": "red", "title": "FONTES NÃO RENOVÁVEIS", "body": "Fontes não renováveis são aquelas que se formaram ao longo de <strong>milhões de anos</strong> por processos geológicos — como a decomposição de organismos pré-históricos soterrados sob pressão e calor extremos. Uma vez extraídas e consumidas, <strong>não se repõem na escala de tempo humana</strong>. Os combustíveis fósseis (petróleo, carvão, gás natural) e o urânio são os principais exemplos.", "example": "O petróleo que abastece carros hoje se formou há cerca de 300 milhões de anos, a partir de organismos marinhos. Quando ele acabar, não haverá reposição."}, {"icon": "☀️", "color": "amber", "title": "ENERGIA SOLAR", "body": "A energia solar é captada por <strong>painéis fotovoltaicos</strong>, compostos por células de silício que convertem a luz do sol diretamente em eletricidade. É uma energia limpa (não emite poluentes), silenciosa e com fonte praticamente inesgotável. Pode ser instalada em telhados de casas (geração distribuída) ou em grandes usinas solares no campo. O Brasil recebe radiação solar intensa durante quase todo o ano.", "highlight": "O Brasil é um dos países com maior potencial solar do mundo. O semiárido nordestino recebe mais radiação solar que a Alemanha, que é líder europeu em energia solar."}, {"icon": "💨", "color": "blue", "title": "ENERGIA EÓLICA", "body": "A energia eólica é gerada pela força do <strong>vento</strong>, que faz girar grandes turbinas chamadas <strong>aerogeradores</strong> (torres de até 150 metros de altura). O movimento das pás aciona um gerador que produz eletricidade. O Brasil é um dos líderes mundiais em expansão eólica, com capacidade que cresceu mais de 30 vezes na última década.", "highlight": "O Nordeste concentra mais de 85% da geração eólica brasileira. Estados como Rio Grande do Norte, Bahia, Piauí e Ceará são destaques."}, {"icon": "💧", "color": "blue", "title": "ENERGIA HIDRELÉTRICA", "body": "A energia hidrelétrica aproveita a <strong>força da água em movimento</strong>. Uma barragem represa o rio, criando um reservatório. A água é liberada de forma controlada e sua queda faz girar <strong>turbinas</strong> conectadas a geradores, produzindo eletricidade. É a principal fonte de energia do Brasil, responsável por mais de <strong>60% de toda a eletricidade</strong> gerada no país.", "highlight": "Itaipu, na fronteira com o Paraguai, é uma das maiores hidrelétricas do mundo e gerou mais de 2,6 bilhões de MWh desde sua inauguração."}, {"icon": "🌿", "color": "green", "title": "BIOMASSA", "body": "A biomassa gera energia a partir da <strong>queima de matéria orgânica</strong>: bagaço de cana-de-açúcar, lenha, resíduos agrícolas e até lixo orgânico. Embora libere CO₂ na queima, considera-se que esse carbono já havia sido absorvido pelas plantas durante seu crescimento — formando um <strong>ciclo relativamente fechado</strong>. Por isso, a biomassa é classificada como renovável, desde que haja replantio.", "highlight": "No Brasil, o bagaço da cana-de-açúcar é a principal biomassa energética."}, {"icon": "🛢️", "color": "red", "title": "COMBUSTÍVEIS FÓSSEIS", "body": "São chamados <strong>fósseis</strong> porque se originaram de restos de organismos que viveram há milhões de anos. O <strong>petróleo</strong> (líquido) e o <strong>gás natural</strong> (gasoso) formaram-se de micro-organismos marinhos; o <strong>carvão mineral</strong> (sólido), de florestas soterradas. Em termelétricas, são queimados para aquecer água, gerar vapor e mover turbinas. A queima libera <strong>CO₂ e outros poluentes</strong> que contribuem para o aquecimento global e problemas respiratórios.", "highlight": "Os combustíveis fósseis são os principais responsáveis pelo efeito estufa. Representam cerca de 80% das emissões globais de CO₂ relacionadas à energia."}, {"icon": "☢️", "color": "purple", "title": "ENERGIA NUCLEAR", "body": "A energia nuclear é obtida pela <strong>fissão</strong> (quebra) de átomos de <strong>urânio-235</strong> dentro de reatores. Essa reação libera uma quantidade enorme de calor, que aquece água e gera vapor para mover turbinas. Uma única pastilha de urânio gera tanta energia quanto <strong>1 tonelada de carvão</strong>. Não emite CO₂ na geração, mas produz <strong>resíduos radioativos</strong> perigosos que permanecem ativos por milhares de anos.", "example": "No Brasil, as usinas de Angra 1 (1985) e Angra 2 (2001), no litoral do Rio de Janeiro, são as únicas nucleares em operação. Juntas, respondem por cerca de 2% da eletricidade brasileira."}]}, {"type": "classify", "lumiText": "Agora é hora de mostrar o que aprendeu! <strong>Classifique cada fonte de energia</strong> no grupo correto: RENOVÁVEL (a natureza repõe continuamente) ou NÃO RENOVÁVEL (leva milhões de anos para se formar e se esgota).", "hint": "Pergunte-se: esse recurso se repõe rapidamente na natureza (renováveis) ou levou milhões de anos para se formar (não renováveis)? Lembre-se que o urânio, apesar de não emitir CO₂, é um mineral finito.", "items": [{"name": "☀️ Solar", "renewable": true, "feedbackCorrect": "O sol nasce todo dia — a luz solar é uma fonte praticamente inesgotável que se renova continuamente.", "feedbackWrong": "A energia solar é renovável! O sol brilha continuamente e não se esgota pelo uso humano."}, {"name": "💨 Eólica", "renewable": true, "feedbackCorrect": "O vento é renovável — gerado pela diferença de aquecimento na atmosfera, sopra continuamente ao redor do planeta.", "feedbackWrong": "A eólica é renovável! O vento é gerado por processos atmosféricos contínuos."}, {"name": "💧 Hidrelétrica", "renewable": true, "feedbackCorrect": "A água dos rios se renova pelo ciclo hidrológico: evaporação, chuva, rios. Fonte renovável!", "feedbackWrong": "A água é renovável! O ciclo hidrológico repõe continuamente a água dos rios."}, {"name": "🌿 Biomassa", "renewable": true, "feedbackCorrect": "A biomassa vem de plantas que podem ser replantadas. Enquanto houver replantio, a fonte se renova.", "feedbackWrong": "A biomassa é renovável! Plantas crescem em meses ou anos e podem ser replantadas."}, {"name": "🌋 Geotérmica", "renewable": true, "feedbackCorrect": "O calor interno da Terra é mantido por processos geológicos que durarão bilhões de anos. Fonte renovável!", "feedbackWrong": "A geotérmica é renovável! O calor interno da Terra vem do decaimento radioativo no manto."}, {"name": "🛢️ Petróleo", "renewable": false, "feedbackCorrect": "O petróleo levou cerca de 300 milhões de anos para se formar. Quando acabar, não haverá reposição.", "feedbackWrong": "O petróleo é não renovável! Formou-se ao longo de milhões de anos. Não se repõe na escala humana."}, {"name": "⛏️ Carvão Mineral", "renewable": false, "feedbackCorrect": "O carvão se formou de florestas soterradas há milhões de anos. Recurso finito, não renovável.", "feedbackWrong": "O carvão mineral é não renovável! Originou-se de florestas soterradas há milhões de anos."}, {"name": "🔥 Gás Natural", "renewable": false, "feedbackCorrect": "O gás natural é combustível fóssil — formado junto ao petróleo ao longo de milhões de anos. Finito!", "feedbackWrong": "O gás natural é não renovável! É combustível fóssil, formado em processos de milhões de anos."}, {"name": "☢️ Nuclear (Urânio)", "renewable": false, "feedbackCorrect": "O urânio é um mineral extraído de jazidas finitas. Apesar de não emitir CO₂ na geração, é não renovável.", "feedbackWrong": "O urânio é não renovável! Embora a nuclear não emita CO₂, o urânio é mineral finito."}]}, {"type": "quiz", "lumiText": "Agora sobre a realidade energética do Brasil:", "hint": "O Brasil é um país com território muito grande e recursos naturais variados. Qual desses recursos é aproveitado em maior escala para gerar eletricidade?", "question": "O Brasil possui uma das matrizes elétricas mais limpas do mundo, com forte predomínio de uma fonte específica. Assinale a alternativa que indica a principal fonte de geração de energia elétrica no país:", "options": ["Solar, pois o Brasil está em região tropical com alta incidência de radiação.", "Hidrelétrica, que aproveita o grande volume de água dos rios brasileiros.", "Eólica, graças aos ventos constantes da costa litorânea.", "Nuclear, pois as usinas de Angra dos Reis produzem a maior parte da eletricidade."], "correct": 1, "feedbacks": ["❌ O Brasil realmente tem enorme potencial solar, mas a energia solar ainda representa cerca de 5% da matriz elétrica. Está em rápida expansão, porém ainda longe de ultrapassar a hidrelétrica, que responde por mais de 60%.", "✅ Exato! Mais de 60% da eletricidade brasileira vem de hidrelétricas. Isso se deve à abundância de rios caudalosos. Grandes usinas como Itaipu, Belo Monte e Tucuruí são as maiores do país.", "❌ A energia eólica cresceu muito no Brasil (mais de 30 vezes na última década) e já representa cerca de 12% da matriz elétrica. É a segunda fonte renovável, mas ainda fica bem atrás da hidrelétrica.", "❌ O Brasil tem apenas duas usinas nucleares em operação (Angra 1 e Angra 2), que juntas respondem por cerca de 2% da eletricidade do país."]}, {"type": "quiz", "lumiText": "Sobre o Nordeste — destaque nacional em energias limpas:", "hint": "Pense nas características geográficas e climáticas do Nordeste. Quais condições naturais dessa região poderiam ser aproveitadas para gerar energia?", "question": "A região Nordeste do Brasil se destaca nacionalmente na expansão de energias renováveis, graças às suas condições geográficas e climáticas. As duas fontes que mais crescem nessa região são:", "options": ["Hidrelétrica e biomassa, pela presença de rios e áreas agrícolas na região.", "Biomassa e geotérmica, devido ao clima quente e seco do semiárido.", "Eólica e solar, devido aos ventos constantes e à alta incidência de radiação solar.", "Hidrelétrica e nuclear, pois o governo federal priorizou essas fontes na região."], "correct": 2, "feedbacks": ["❌ O Nordeste tem rios importantes, mas o potencial hidrelétrico da região é limitado comparado ao Norte e ao Sul. A biomassa existe, mas não lidera a expansão.", "❌ A energia geotérmica é praticamente inexplorada no Brasil — não há usinas geotérmicas em operação. O clima quente do Nordeste favorece a energia solar, e os ventos fortes favorecem a eólica.", "✅ Isso mesmo! O Nordeste concentra mais de 85% da geração eólica e lidera a expansão solar no Brasil.", "❌ Não há usinas nucleares no Nordeste — as únicas ficam em Angra dos Reis (RJ). E embora existam hidrelétricas na região, não são elas que lideram a expansão atual."]}, {"type": "quiz", "lumiText": "Agora sobre o funcionamento das termelétricas:", "hint": "Termelétricas usam CALOR gerado pela queima de combustíveis. O que acontece com a água aquecida?", "question": "As termelétricas são usinas que produzem eletricidade a partir do calor. Considerando o funcionamento desse tipo de usina, a geração de eletricidade ocorre pela:", "options": ["Queima de combustíveis fósseis, que aquece água, gera vapor e movimenta turbinas conectadas a geradores.", "Captação direta do calor do sol por painéis fotovoltaicos, que convertem a radiação solar em eletricidade.", "Força da queda d'água represada em barragens, que movimenta turbinas geradoras no interior da estrutura.", "Reação de fissão nuclear do urânio em reatores controlados, que libera calor intenso para gerar vapor."], "correct": 0, "feedbacks": ["✅ Correto! Nas termelétricas: queima de combustível (carvão, gás ou petróleo) → aquece água → gera vapor → vapor gira turbinas → geradores produzem eletricidade.", "❌ Isso descreve a energia solar, não a termelétrica. Painéis fotovoltaicos convertem luz solar em eletricidade. Termelétricas usam o calor da queima de combustíveis fósseis.", "❌ Isso descreve a hidrelétrica, não a termelétrica. Na hidrelétrica, a água represada cai e movimenta turbinas. Na termelétrica, o que movimenta as turbinas é o vapor gerado pela queima de combustíveis.", "❌ Isso descreve a usina nuclear, não a termelétrica convencional. Embora ambas usem calor para gerar vapor, a fonte de calor é diferente: na nuclear vem da fissão do urânio; na termelétrica vem da queima de combustíveis fósseis."]}, {"type": "quiz", "lumiText": "E a solar fotovoltaica — cada vez mais popular no Brasil:", "hint": "Observe a própria palavra \"fotovoltaica\". Ela é formada por duas partes — o que cada uma pode significar?", "question": "A energia solar fotovoltaica é uma das que mais cresce no Brasil. Sobre o funcionamento dos painéis fotovoltaicos, é correto afirmar que eles:", "options": ["Captam o calor do sol e o convertem diretamente em eletricidade por aquecimento.", "Convertem a luz do sol diretamente em eletricidade por meio de células de silício semicondutor.", "Concentram os raios solares para ferver água e gerar vapor que move turbinas.", "Armazenam a radiação solar em baterias químicas que depois liberam eletricidade."], "correct": 1, "feedbacks": ["❌ Painéis fotovoltaicos convertem luz, não calor. Existe a energia solar térmica, que usa calor para aquecer água, mas é outro sistema. \"Foto\" significa luz.", "✅ Exato! Painéis fotovoltaicos convertem luz solar diretamente em eletricidade por meio de células de silício. \"Foto\" = luz, \"voltaica\" = voltagem/eletricidade.", "❌ Isso descreve a energia solar de concentração (CSP), que usa espelhos para concentrar raios solares e gerar vapor. É uma tecnologia diferente do painel fotovoltaico.", "❌ Os painéis não armazenam radiação — eles convertem a luz em eletricidade no momento em que a recebem. Baterias podem ser usadas junto ao sistema, mas o painel em si é um conversor."]}]}, {"id": 3, "title": "O Preço da Energia", "subtitle": "Nível Intermediário — Impactos", "emoji": "⚖️", "description": "Toda fonte tem vantagens e desvantagens. Analise impactos socioambientais e decida com informação.", "openingDialogue": "{name}, chegamos ao Observatório de Impactos. Toda energia tem um preço — e não falo só de dinheiro... ⚖️", "closingDialogue": "Você agora sabe o que poucos sabem: nenhuma fonte é perfeita. Cada escolha tem consequências. E é justamente por isso que o prefeito de Energópolis convocou você para o Conselho Jovem de Energia. A missão final: projetar a nova matriz energética da cidade, equilibrando sustentabilidade, economia e bem-estar. Tudo o que você estudou até aqui vai ser necessário. Vamos! 🏙️", "steps": [{"type": "lesson", "lumiText": "Nenhuma fonte é perfeita, <strong>{name}</strong>. Todas têm vantagens e desvantagens. Vamos estudar cada uma antes de tomar decisões! 📊", "cards": [{"icon": "🏭", "color": "red", "title": "IMPACTOS DAS TERMELÉTRICAS", "body": "<strong>Vantagens:</strong> podem ser construídas em qualquer região, geram energia de forma constante e previsível, e podem ser acionadas rapidamente em emergências. <strong>Desvantagens:</strong> a queima de combustíveis fósseis libera <strong>CO₂, óxidos de enxofre, óxidos de nitrogênio e material particulado</strong>, que contribuem para o aquecimento global, chuva ácida e doenças respiratórias. Dependem de recursos finitos.", "highlight": "Estudos mostram que comunidades próximas a termelétricas a carvão apresentam índices maiores de asma, bronquite e outras doenças respiratórias, principalmente em crianças e idosos."}, {"icon": "💧", "color": "blue", "title": "IMPACTOS DAS HIDRELÉTRICAS", "body": "<strong>Vantagens:</strong> não emite poluentes durante a operação, tem baixo custo de geração após construída, grande capacidade de produção e vida útil longa (mais de 50 anos). <strong>Desvantagens:</strong> alagamento de áreas enormes, destruição de ecossistemas terrestres e aquáticos, deslocamento forçado de comunidades (incluindo povos indígenas e ribeirinhos) e alteração do ciclo natural dos rios. Depende do regime de chuvas.", "highlight": "A construção de Belo Monte, no rio Xingu (PA), deslocou mais de 20 mil pessoas e reduziu drasticamente a vazão de água em um trecho de 100 km."}, {"icon": "💨", "color": "green", "title": "IMPACTOS DA EÓLICA E SOLAR", "body": "<strong>Vantagens comuns:</strong> não emitem poluentes na geração, usam fontes inesgotáveis e têm custo de operação muito baixo. <strong>Desvantagens da eólica:</strong> gera ruído, altera a paisagem com torres de até 150m, e as pás podem atingir aves e morcegos em rota de migração. <strong>Desvantagens da solar:</strong> produção depende da incidência de luz, painéis ocupam grandes áreas e contêm materiais que exigem descarte adequado ao fim da vida útil (cerca de 25 anos).", "highlight": "Apesar desses impactos, eólica e solar são consideradas as fontes mais sustentáveis atualmente. Seus impactos são localizados e reversíveis."}, {"icon": "☢️", "color": "purple", "title": "IMPACTOS DA NUCLEAR", "body": "<strong>Vantagens:</strong> gera enorme quantidade de energia em pouco espaço, não emite CO₂ durante a operação e funciona de forma constante. <strong>Desvantagens:</strong> produz <strong>resíduos radioativos</strong> perigosos por milhares de anos, custo de construção altíssimo e risco de acidentes catastróficos — como <strong>Chernobyl</strong> (Ucrânia, 1986) e <strong>Fukushima</strong> (Japão, 2011).", "highlight": "A zona de exclusão de Chernobyl, 40 anos após o acidente, ainda é inabitável."}, {"icon": "🔄", "color": "amber", "title": "DIVERSIFICAÇÃO É A CHAVE", "body": "Como vimos, nenhuma fonte é perfeita. A melhor estratégia é <strong>diversificar a matriz energética</strong>: combinar várias fontes para que, se uma falhar, as outras compensem.", "highlight": "Em 2021, o Brasil enfrentou uma das piores crises hídricas de sua história. Reservatórios atingiram níveis críticos. Para evitar apagões, o governo acionou termelétricas de emergência — mais caras e poluentes. Se a matriz fosse mais diversificada, o impacto teria sido menor."}]}, {"type": "quiz", "lumiText": "Vamos analisar uma situação real envolvendo termelétricas e saúde pública:", "hint": "Pense no que a queima de carvão libera na atmosfera e como isso afeta quem respira esse ar.", "context": "Uma comunidade localizada a 3 km de uma termelétrica a carvão registrou aumento de 35% nos casos de doenças respiratórias (asma, bronquite) em apenas 1 ano de operação da usina. Moradores relatam fumaça constante e cheiro forte no ar.", "question": "Analisando a situação descrita, qual é a explicação mais provável para o aumento das doenças respiratórias na comunidade?", "options": ["A proximidade com a usina causa estresse psicológico nos moradores, enfraquecendo seu sistema imunológico.", "A queima de carvão libera poluentes como material particulado e óxidos de enxofre, que contaminam o ar e prejudicam o sistema respiratório.", "O vapor d'água liberado pelas chaminés da usina aumenta a umidade do ar, favorecendo o surgimento de fungos.", "A vibração das turbinas gera ondas sonoras de baixa frequência que irritam as vias respiratórias."], "correct": 1, "feedbacks": ["❌ Embora o estresse possa afetar a saúde, ele não explica um aumento de 35% especificamente em doenças respiratórias. A causa direta está nos poluentes liberados pela chaminé.", "✅ Exato! A queima de carvão mineral libera material particulado, óxidos de enxofre (SOx) e óxidos de nitrogênio (NOx), que irritam as vias respiratórias, atingindo especialmente crianças e idosos.", "❌ Embora as chaminés liberem vapor, o principal problema não é a umidade — é a poluição química. Material particulado e gases tóxicos são os responsáveis diretos.", "❌ Ondas sonoras, mesmo de baixa frequência, não causam asma nem bronquite. Doenças respiratórias são provocadas por substâncias que entram nas vias aéreas."]}, {"type": "quiz", "lumiText": "Agora uma situação na Amazônia — analise com cuidado:", "hint": "Pense no que acontece quando uma grande área de floresta é inundada. Quem vive lá? O que acontece com os animais e plantas?", "context": "Para atender à demanda energética, foi planejada a construção de uma grande usina hidrelétrica em um rio amazônico. O reservatório ocupará 500 km² e na área vivem comunidades indígenas, ribeirinhos e há floresta preservada com grande biodiversidade.", "question": "Considerando a situação descrita, qual é o principal impacto socioambiental negativo associado à construção dessa usina?", "options": ["Alagamento de extensas áreas de floresta, deslocamento forçado de comunidades e destruição de ecossistemas aquáticos e terrestres.", "Emissão de grandes quantidades de CO₂ e poluentes atmosféricos durante toda a operação regular da usina hidrelétrica.", "Contaminação radioativa do rio e das comunidades próximas ao reservatório por resíduos da geração de energia.", "Redução significativa dos ventos na região amazônica, prejudicando o clima local e a produção agrícola."], "correct": 0, "feedbacks": ["✅ Isso! Grandes hidrelétricas na Amazônia causam alagamento de vastas áreas de floresta, destruindo habitats e deslocando comunidades inteiras, incluindo povos indígenas.", "❌ Hidrelétricas não queimam combustíveis, então não emitem poluentes atmosféricos significativos durante a operação. O impacto principal é físico e social: alagamento e deslocamento.", "❌ Hidrelétricas não utilizam materiais radioativos — isso é característico de usinas nucleares. A hidrelétrica usa apenas a força da água.", "❌ Hidrelétricas não afetam os ventos. O impacto é sobre os rios e o território: alagamento de floresta, alteração do fluxo natural da água e remoção forçada de comunidades."]}, {"type": "quiz", "lumiText": "Sobre a energia eólica — vamos pensar criticamente:", "hint": "A eólica é limpa e renovável, mas lembre-se: nenhuma fonte é 100% isenta de impactos.", "question": "A energia eólica é frequentemente apresentada como uma das mais limpas e sustentáveis. No entanto, nenhuma fonte é totalmente isenta de impactos. Sobre a energia eólica, é correto afirmar que:", "options": ["É totalmente livre de impactos ambientais, pois não emite poluentes e utiliza apenas o vento.", "É renovável e limpa na geração, mas pode causar impacto visual na paisagem, gerar ruído para comunidades próximas e afetar aves e morcegos.", "Só pode ser instalada em regiões litorâneas, pois depende de ventos marítimos para funcionar.", "Apesar de limpa, produz tanta energia quanto uma termelétrica a carvão, tornando-a pouco vantajosa."], "correct": 1, "feedbacks": ["❌ Nenhuma fonte é totalmente livre de impactos. A eólica não emite poluentes na geração, mas causa alteração da paisagem, ruído e risco para aves e morcegos.", "✅ Correto! A eólica é renovável e limpa, mas apresenta impactos localizados e reversíveis: alteração da paisagem, ruído e risco para aves.", "❌ Parques eólicos podem ser instalados em qualquer região com ventos adequados — não apenas no litoral. Há parques em chapadas do interior e no pampa gaúcho.", "❌ A comparação não procede. Parques eólicos com dezenas de turbinas atingem capacidade significativa, sem custo de combustível nem emissão de poluentes."]}, {"type": "quiz", "lumiText": "Sobre a crise hídrica de 2021 — um caso real e recente:", "hint": "Sem chuva, os reservatórios das hidrelétricas baixaram drasticamente. O Brasil precisou encontrar alternativas rápidas.", "context": "Em 2021, o Brasil enfrentou uma das piores crises hídricas de sua história. Reservatórios de hidrelétricas em todo o país atingiram níveis críticos — alguns abaixo de 20% da capacidade. O governo criou a \"bandeira de escassez hídrica\" na conta de luz.", "question": "Considerando que mais de 60% da eletricidade brasileira vem de hidrelétricas, qual foi a principal consequência dessa crise para o setor energético?", "options": ["O governo precisou acionar termelétricas de emergência, que são mais caras e poluentes, aumentando as contas de luz e as emissões de CO₂.", "O país conseguiu compensar totalmente a queda com energia solar e eólica, sem impacto para a população.", "As hidrelétricas passaram a operar com água do mar, usando dessalinização para manter a produção.", "O Brasil importou toda a energia necessária de países vizinhos até a normalização das chuvas."], "correct": 0, "feedbacks": ["✅ Exato! Sem água nos reservatórios, o Brasil acionou termelétricas de emergência — mais caras e poluentes. As contas de luz subiram e as emissões aumentaram. Isso demonstra o risco de depender de uma única fonte.", "❌ Em 2021, solar e eólica ainda não tinham capacidade suficiente para compensar a queda. Ajudaram a amenizar, mas o governo precisou acionar termelétricas.", "❌ Hidrelétricas não podem usar água do mar. A dessalinização é usada para obter água potável, não para gerar energia.", "❌ O Brasil importa energia em volume limitado. A principal medida foi acionar termelétricas de emergência dentro do próprio país."]}, {"type": "quiz", "lumiText": "Sobre energia nuclear — um tema que gera muito debate:", "hint": "A nuclear gera muita energia e não emite CO₂, mas pense: o que acontece com os resíduos? E se houver um acidente?", "question": "A energia nuclear é tema de debate em muitos países. Considerando as características dessa fonte, assinale a afirmação CORRETA:", "options": ["É classificada como renovável porque o urânio pode ser reciclado indefinidamente após o uso nos reatores.", "É segura e limpa, pois não gera nenhum tipo de resíduo e os reatores modernos eliminaram todos os riscos de acidentes.", "Gera grande quantidade de energia sem emitir CO₂, mas produz resíduos radioativos perigosos que permanecem ativos por milhares de anos.", "É a fonte mais utilizada no Brasil, sendo responsável pela maior parte da energia elétrica consumida no país."], "correct": 2, "feedbacks": ["❌ O urânio é um mineral finito, extraído de jazidas que se esgotam. Embora parte do combustível possa ser reprocessada, não é reciclagem infinita.", "❌ A nuclear gera resíduos radioativos perigosos por milhares de anos. E embora os reatores modernos sejam mais seguros, o risco não foi eliminado — Fukushima (2011) ocorreu em reator considerado seguro.", "✅ Correto! A nuclear gera muita energia sem CO₂, mas os resíduos radioativos permanecem perigosos por milhênios. Acidentes como Chernobyl e Fukushima mostraram que os riscos, embora raros, são catastróficos.", "❌ A nuclear representa apenas cerca de 2% da matriz elétrica brasileira, com as usinas Angra 1 e Angra 2. A fonte mais utilizada é a hidrelétrica, com mais de 60%."]}, {"type": "quiz", "lumiText": "Para fechar esta fase, uma questão sobre biomassa:", "hint": "A biomassa vem de plantas que cresceram recentemente. De onde essas plantas tiraram o carbono que está em seus tecidos?", "question": "A biomassa é classificada como fonte renovável de energia, mesmo liberando CO₂ durante a queima. A explicação correta para essa classificação é:", "options": ["A biomassa não libera CO₂ na queima, pois a fumaça produzida é composta apenas de vapor d'água.", "O CO₂ liberado na queima é o mesmo que foi absorvido pelas plantas durante seu crescimento, formando um ciclo de carbono aproximadamente fechado.", "A quantidade de CO₂ liberada pela biomassa é tão pequena que pode ser ignorada nos cálculos ambientais.", "O CO₂ da biomassa é diferente quimicamente do CO₂ dos combustíveis fósseis e não causa efeito estufa."], "correct": 1, "feedbacks": ["❌ A queima de biomassa libera CO₂ sim — toda combustão de matéria orgânica produz gás carbônico. A diferença é que esse CO₂ faz parte de um ciclo recente.", "✅ Exatamente! A biomassa funciona em um ciclo do carbono: plantas absorvem CO₂ ao crescer, a queima devolve esse CO₂, novas plantas absorvem. Balanço aproximadamente neutro, diferente dos fósseis.", "❌ A quantidade de CO₂ não é desprezível. O que torna a biomassa renovável é o ciclo: o carbono é recente e pode ser reabsorvido.", "❌ O CO₂ é a mesma molécula independente da origem. A diferença é de onde vem o carbono: na biomassa, é recente; nos fósseis, estava preso há milhões de anos."]}]}, {"id": 4, "title": "Energópolis do Futuro", "subtitle": "Nível Proficiente — Decisão", "emoji": "🏙️", "description": "Projete a nova matriz energética equilibrando sustentabilidade, economia e bem-estar.", "openingDialogue": "Hora da verdade, {name}! O prefeito está esperando seu plano no Conselho. Tudo o que você aprendeu vai ser usado agora! 🏙️", "closingDialogue": "", "steps": [{"type": "lesson", "lumiText": "Antes das grandes decisões, vamos revisar conceitos fundamentais de <strong>planejamento energético</strong>! 🏗️", "cards": [{"icon": "🗺️", "color": "amber", "title": "MATRIZ ENERGÉTICA", "body": "A <strong>matriz energética</strong> é o conjunto de todas as fontes de energia utilizadas por um país ou cidade. Uma matriz <strong>diversificada</strong> é mais segura, porque se uma fonte falhar, as outras compensam.", "highlight": "Matriz elétrica brasileira (aproximada): ~63% hidrelétrica, ~12% eólica, ~9% gás natural, ~5% solar, ~5% biomassa, ~2% nuclear, ~4% outros."}, {"icon": "⚖️", "color": "green", "title": "TRIPÉ DA SUSTENTABILIDADE", "body": "Um bom plano energético equilibra três dimensões: <strong>Ambiental</strong> (qual o impacto no meio ambiente?), <strong>Social</strong> (como afeta as pessoas?) e <strong>Econômica</strong> (quanto custa?). Priorizar apenas uma dimensão gera desequilíbrio.", "highlight": "Energia barata que polui o ar prejudica a saúde. Energia limpa que custa caro exclui os mais pobres. O desafio é encontrar o equilíbrio."}, {"icon": "🔌", "color": "blue", "title": "DA USINA À SUA CASA", "body": "A energia percorre: <strong>1)</strong> Geração (usinas) → <strong>2)</strong> Transmissão (linhas de alta tensão) → <strong>3)</strong> Subestação (reduz a tensão) → <strong>4)</strong> Distribuição (rede local) → <strong>5)</strong> Consumo (127V ou 220V).", "highlight": "No Brasil, cerca de 15% da energia gerada é perdida no caminho. Modernizar a rede é tão importante quanto construir novas usinas."}, {"icon": "💡", "color": "purple", "title": "EFICIÊNCIA ENERGÉTICA", "body": "<strong>Eficiência energética</strong> significa usar menos energia para obter o mesmo resultado. Não basta gerar mais energia; é essencial reduzir o desperdício.", "highlight": "Trocar lâmpadas incandescentes por LED reduz o consumo em até 80%. Um chuveiro elétrico consome o equivalente a 45 lâmpadas LED acesas ao mesmo tempo!"}]}, {"type": "strategy", "lumiText": "O grande momento chegou, <strong>{name}</strong>! Energópolis tem <em>200 mil habitantes</em>, fica numa região com ventos fortes, sol intenso, um rio de médio porte e áreas agrícolas com produção de cana-de-açúcar. O orçamento é de <strong>R$ 500 milhões</strong>. Escolha <strong>3 fontes de energia</strong> para compor a nova matriz da cidade!", "hint": "Aproveite as características da região: muito vento, sol forte, rio médio e polo agrícola. Equilibre sustentabilidade, custo e capacidade!", "energySources": [{"id": "solar", "name": "Solar", "emoji": "☀️", "cost": 120, "sustainability": 95, "satisfaction": 80, "capacity": 70, "detail": "Painéis fotovoltaicos"}, {"id": "eolica", "name": "Eólica", "emoji": "💨", "cost": 150, "sustainability": 90, "satisfaction": 75, "capacity": 80, "detail": "Parques eólicos"}, {"id": "hidro", "name": "Hidrelétrica", "emoji": "💧", "cost": 200, "sustainability": 70, "satisfaction": 85, "capacity": 90, "detail": "PCH no rio local"}, {"id": "biomassa", "name": "Biomassa", "emoji": "🌿", "cost": 100, "sustainability": 75, "satisfaction": 70, "capacity": 60, "detail": "Resíduos de cana"}, {"id": "termica", "name": "Termelétrica", "emoji": "🏭", "cost": 180, "sustainability": 20, "satisfaction": 40, "capacity": 95, "detail": "Gás natural"}, {"id": "nuclear", "name": "Nuclear", "emoji": "☢️", "cost": 350, "sustainability": 50, "satisfaction": 30, "capacity": 98, "detail": "Alto custo e riscos"}], "maxSelections": 3, "budget": 500}, {"type": "quiz", "lumiText": "Vamos verificar se você entendeu o caminho que a energia percorre:", "hint": "Pense na lógica: a energia precisa viajar centenas de quilômetros antes de chegar ao seu bairro. O que vem primeiro — o transporte de longa distância ou a entrega local?", "question": "A energia elétrica percorre um longo caminho desde a usina até sua casa. Assinale a alternativa que apresenta a sequência CORRETA desse caminho:", "options": ["Usina → Transmissão (alta tensão) → Subestação (reduz voltagem) → Distribuição → Consumidor.", "Usina → Distribuição → Subestação → Transmissão → Consumidor.", "Subestação → Usina → Transmissão → Consumidor → Distribuição.", "Usina → Subestação (aumenta voltagem) → Distribuição → Transmissão → Consumidor."], "correct": 0, "feedbacks": ["✅ Perfeito! Usina (gera) → Transmissão em alta tensão (transporta com menos perdas) → Subestação (reduz voltagem) → Distribuição (rede local) → Consumidor (127V ou 220V).", "❌ A sequência está embaralhada. A distribuição é a etapa final antes do consumidor, não a primeira após a usina.", "❌ A subestação não vem antes da usina — ela fica entre a transmissão e a distribuição. O consumidor é o ponto final, não intermediário.", "❌ Dois erros: a subestação reduz a voltagem (não aumenta), e a transmissão vem antes da distribuição."]}, {"type": "quiz", "lumiText": "Um morador de Energópolis fez uma pergunta importante ao Conselho:", "hint": "Pense na crise de 2021: o que aconteceu quando faltou chuva e as hidrelétricas não deram conta?", "context": "Um morador questionou: \"Por que investir em VÁRIAS fontes? Não seria mais barato e simples usar apenas hidrelétricas, já que o Brasil tem tantos rios?\"", "question": "Qual é o argumento técnico mais forte para justificar a diversificação da matriz energética?", "options": ["Cada fonte tem limitações próprias — diversificar garante que, se uma falhar por questões climáticas ou técnicas, as outras mantenham o fornecimento.", "A diversificação é apenas uma recomendação estética para que a matriz pareça mais moderna e variada.", "Usar várias fontes é obrigatório por lei federal, que exige um mínimo de cinco tipos diferentes em cada estado.", "A diversificação serve principalmente para gerar mais empregos, sem relação com a segurança do fornecimento."], "correct": 0, "feedbacks": ["✅ Diversificação = segurança energética. Hidrelétricas dependem de chuva, eólicas de vento, solares de luz. Combinando, o risco diminui. A crise de 2021 provou isso.", "❌ Diversificação não tem nada de estético — é questão de segurança energética. Um país que depende de uma única fonte fica vulnerável a crises.", "❌ Não existe essa lei. A diversificação é uma estratégia de planejamento energético, não uma obrigação legal.", "❌ Gerar empregos é um benefício real, mas não o principal. A razão técnica central é a segurança energética."]}, {"type": "quiz", "lumiText": "Uma ambientalista fez uma crítica importante ao plano de Energópolis:", "hint": "A ambientalista criticou o plano por considerar apenas geração e custo. Que outras dimensões foram ignoradas na análise?", "context": "Uma ambientalista questionou: \"O conselho pensou apenas na quantidade de energia gerada e no custo. Mas e as comunidades afetadas? E o impacto ambiental?\"", "question": "A crítica da ambientalista destaca que o planejamento energético deve considerar, além da capacidade de geração:", "options": ["Apenas o custo financeiro, pois o mais importante é que a energia seja barata para todos.", "Apenas a opinião de engenheiros e técnicos, que são os únicos qualificados para decidir sobre energia.", "Os impactos ambientais, sociais e econômicos de forma integrada, equilibrando o tripé da sustentabilidade.", "Apenas a satisfação dos moradores da cidade, pois a opinião popular deve ser o único critério."], "correct": 2, "feedbacks": ["❌ Custo é importante, mas não pode ser o único critério. Energia barata por termelétricas a carvão polui o ar e causa doenças.", "❌ Engenheiros têm papel fundamental, mas o planejamento energético afeta toda a sociedade. Decisões precisam considerar vozes diversas.", "✅ Exato! O planejamento energético responsável equilibra o tripé da sustentabilidade: impactos ambientais, sociais e econômicos.", "❌ A opinião da população é importante, mas não pode ser o único critério. O equilíbrio entre as três dimensões é essencial."]}, {"type": "quiz", "lumiText": "Missão final, <strong>{name}</strong>! Depois de tudo que estudamos, hora de pensar no futuro:", "hint": "Depender de uma única fonte é arriscado — a crise de 2021 mostrou isso. Mas só trocar a fonte resolve tudo, ou o sistema de transporte da energia e os hábitos de consumo também precisam de atenção?", "question": "Após estudar todas as fontes, seus impactos e a realidade brasileira, qual é a estratégia mais adequada para garantir um futuro energético sustentável para o Brasil?", "options": ["Concentrar todos os investimentos em hidrelétricas, já que são a principal fonte do país e utilizam água, que é renovável.", "Diversificar a matriz com fontes renováveis, modernizar a rede de transmissão e promover eficiência energética na geração e no consumo.", "Substituir todas as fontes atuais por energia nuclear, que gera muita energia sem emitir CO₂ durante a operação.", "Reduzir drasticamente o consumo de energia da população, limitando o uso diário de eletrodomésticos e aparelhos."], "correct": 1, "feedbacks": ["❌ Concentrar tudo em hidrelétricas é arriscado. A crise de 2021 mostrou: sem chuva, os reservatórios secam. Além disso, novas grandes hidrelétricas na Amazônia geram impactos graves.", "✅ Parabéns! A estratégia ideal combina: diversificação com renováveis, modernização da infraestrutura e eficiência energética. O Brasil tem potencial enorme!", "❌ A nuclear tem problemas sérios: resíduos radioativos, custo altíssimo e riscos de acidentes. Depender de uma única fonte é sempre arriscado.", "❌ Restringir o acesso à energia prejudicaria qualidade de vida, saúde e desenvolvimento. O caminho é consumir de forma mais inteligente, não menos."]}]}],
+name:'',phase:0,step:0,mh:10,
+PTS:[10,20,30,50],PEN:[0,5,10,20],
+ps:[0,0,0,0],dicas:{},rever:[],planos:{},melhor:[0,0,0,0],
+phases:[{"id":1,"title":"O Grande Apagão","emoji":"🔦","botao":"🔦 Começar","description":"Seis cartões, uma casa para explorar e cinco desafios.","openingDialogue":"A luz da escola apagou, mas ouço a música de um celular. Como isso é possível?","closingDialogue":"Agora você já sabe procurar de onde vem a energia de cada aparelho, {name}. Falta descobrir de onde vem a eletricidade da rede. Vamos investigar as fontes!","steps":[{"type":"lesson","lumi":"Antes de entrar na casa, veja o que muda e o que continua quando a luz apaga.","cards":["C01","C02","C03"]},{"type":"scene","lumi":"A casa está no escuro. Encontre os oito objetos que usam eletricidade para cumprir a função indicada. Alguns podem usar pilha ou bateria.","hint":"Pergunte o que acontece se acabar a pilha, a bateria ou a eletricidade da tomada. Se o objeto ainda cumpre a função, ele fica fora da lista.","itens":[{"id":"O01","nome":"Lâmpada elétrica","sim":true,"retorno":"Sim. A corrente no circuito permite produzir luz e aquecimento.","emoji":"💡"},{"id":"O02","nome":"Cadeira comum","sim":false,"retorno":"Reveja essa escolha. Ela sustenta a pessoa sem precisar de um circuito elétrico.","emoji":"🪑"},{"id":"O03","nome":"TV","sim":true,"retorno":"Sim. O circuito usa eletricidade para gerar imagens, som e aquecimento.","emoji":"📺"},{"id":"O04","nome":"Vaso de planta","sim":false,"retorno":"Reveja essa escolha. Um vaso comum sustenta a planta. A luz usada na fotossíntese não exige que o vaso seja ligado à tomada.","emoji":"🏺"},{"id":"O05","nome":"Vassoura manual","sim":false,"retorno":"Reveja essa escolha. A mão movimenta a vassoura. Uma vassoura elétrica seria outra versão.","emoji":"🧹"},{"id":"O06","nome":"Celular","sim":true,"retorno":"Sim. Mesmo desconectado da tomada, o aparelho ligado recebe eletricidade da bateria.","emoji":"📱"},{"id":"O07","nome":"Livros impressos","sim":false,"retorno":"Reveja essa escolha. As páginas impressas podem ser lidas com luz do dia. A leitura de um livro digital usaria outro suporte.","emoji":"📚"},{"id":"O08","nome":"Notebook","sim":true,"retorno":"Sim. Usa energia elétrica da bateria ou do carregador para funcionar.","emoji":"💻"},{"id":"O09","nome":"Videogame","sim":true,"retorno":"Sim. Seus circuitos precisam de eletricidade para processar comandos e produzir saídas de áudio e vídeo.","emoji":"🎮"},{"id":"O10","nome":"Faca comum","sim":false,"retorno":"Reveja essa escolha. A mão aplica força e move a lâmina. Não há motor nessa faca.","emoji":"🔪"},{"id":"O11","nome":"Colher comum","sim":false,"retorno":"Reveja essa escolha. Para misturar, quem usa a colher fornece o movimento.","emoji":"🥄"},{"id":"O12","nome":"Ventilador de tomada","sim":true,"retorno":"Sim. O motor transforma parte da energia elétrica em movimento das pás.","emoji":"🌀"},{"id":"O13","nome":"Balde comum","sim":false,"retorno":"Reveja essa escolha. Para erguer o balde, uma pessoa pode usar os músculos. O balde em si dispensa circuito.","emoji":"🪣"},{"id":"O14","nome":"Fone Bluetooth","sim":true,"retorno":"Sim. A bateria alimenta o circuito que transforma o sinal em som. Sem fio não significa sem eletricidade.","emoji":"🎧"},{"id":"O15","nome":"Cesto de roupa","sim":false,"retorno":"Reveja essa escolha. Ele guarda roupas sem alimentação elétrica.","emoji":"🧺"},{"id":"O16","nome":"Impressora elétrica","sim":true,"retorno":"Sim. Os circuitos e motores usam energia elétrica para controlar a impressão e mover o papel.","emoji":"🖨️"}],"fim":"Você usou o celular fora da tomada. Que transformação permite ouvir a música? Diga para a dupla antes de avançar."},{"type":"lesson","lumi":"A bateria resolveu o celular. E a eletricidade da tomada, de onde ela vem?","cards":["C04","C05","C06"]},{"type":"quiz","id":"F1Q1","foco":"Conservação e transformação","pergunta":"O corredor ficou sem eletricidade da rede. Davi continua a pedalar e o celular de Ana toca música. Que ideia explica as duas observações?","hint":"Procure o que já estava disponível no corpo e no celular.","certa":"F1Q1-C","ops":[{"id":"F1Q1-A","t":"O movimento de Davi e o som do celular vêm da energia que restou nos fios da escola.","r":"Os fios não explicam um corpo em movimento e um aparelho desconectado. Procure a origem em cada sistema."},{"id":"F1Q1-B","t":"A energia deixou de existir no prédio e reapareceu quando Davi começou a pedalar.","r":"O apagão interrompe uma forma de fornecimento. Energia pode ser transferida ou transformada."},{"id":"F1Q1-C","t":"A energia química do corpo e a da bateria podem se transformar, mesmo sem a rede.","r":"Alimentos sustentam a atividade muscular. A bateria em uso permite que o circuito produza som."},{"id":"F1Q1-D","t":"A música é produzida pela bateria sem passar por nenhuma transformação de energia.","r":"As reações fornecem energia elétrica, e o alto-falante transforma parte dela em som."}]},{"type":"quiz","id":"F1Q2","foco":"Origem e transporte","pergunta":"A escola é atendida pela rede pública e não tem geração própria. Qual explicação distingue os papéis da usina e da rede?","hint":"Qual instalação converte a energia de uma fonte e qual a transporta?","certa":"F1Q2-A","ops":[{"id":"F1Q2-A","t":"A usina converte energia de uma fonte em elétrica. A rede a transporta e distribui.","r":"A origem pode variar. As linhas e os equipamentos da rede ligam a geração ao uso."},{"id":"F1Q2-B","t":"A usina fornece o combustível aos postes. Neles ocorre a conversão em eletricidade.","r":"Postes sustentam equipamentos e cabos. A conversão já ocorreu na usina."},{"id":"F1Q2-C","t":"A subestação gera a eletricidade, e a usina apenas regula a tensão de saída.","r":"Transformadores ajustam a tensão. Esse ajuste não substitui a fonte geradora."},{"id":"F1Q2-D","t":"O medidor produz eletricidade quando o consumo aumenta, e os fios a devolvem à usina.","r":"O medidor registra energia. Ligar um aparelho muda a demanda, sem transformar o medidor em gerador."}]},{"type":"quiz","id":"F1Q3","foco":"Fonte e equipamento","pergunta":"No parque eólico, a turma registrou quatro elementos. Qual é a fonte de energia aproveitada na geração?","hint":"Diferencie o recurso natural das partes construídas.","certa":"F1Q3-D","ops":[{"id":"F1Q3-A","t":"A torre que sustenta as pás.","r":"A torre é uma estrutura. Sustenta o conjunto onde o recurso será aproveitado."},{"id":"F1Q3-B","t":"O gerador ligado ao eixo.","r":"O gerador é o equipamento que converte movimento em energia elétrica."},{"id":"F1Q3-C","t":"A linha que sai do parque.","r":"A linha transporta a eletricidade que já foi gerada."},{"id":"F1Q3-D","t":"O vento que atinge as pás.","r":"O vento fornece energia cinética para girar as pás."}]},{"type":"quiz","id":"F1Q4","foco":"Uso no ventilador","pergunta":"Na sala, o ventilador ligado à tomada movimenta o ar, produz som e aquece um pouco. Que transformação explica o que se observa?","hint":"Separe a entrada dos efeitos percebidos.","certa":"F1Q4-B","ops":[{"id":"F1Q4-A","t":"O ar em movimento fornece eletricidade à tomada enquanto o motor esfria.","r":"Esse ventilador recebe energia da tomada. Um aerogerador é que aproveita o vento para gerar eletricidade."},{"id":"F1Q4-B","t":"A energia elétrica dá origem a movimento, som e aquecimento no conjunto.","r":"O efeito desejado é mover o ar. Os outros efeitos também participam da transformação."},{"id":"F1Q4-C","t":"O som gerado pelo motor é a fonte que mantém as pás em rotação.","r":"O som é um efeito do funcionamento. Desconectar o ventilador interrompe a alimentação do motor."},{"id":"F1Q4-D","t":"O calor do ambiente gera corrente no motor, que a devolve ao circuito da sala.","r":"Esse equipamento utiliza energia elétrica da rede. O aquecimento do motor é um dos efeitos."}]},{"type":"quiz","id":"F1Q5","foco":"Apagão e uso comunitário","pergunta":"Durante o apagão, um posto de saúde ligou o gerador a diesel. A geladeira voltou a refrigerar. O que mudou?","hint":"Compare a fonte usada no gerador com a entrada da geladeira.","certa":"F1Q5-A","ops":[{"id":"F1Q5-A","t":"O combustível passou a alimentar o gerador e a geladeira continuou usando eletricidade.","r":"A energia química do diesel permite acionar o gerador. Para a geladeira, a entrada ainda é elétrica."},{"id":"F1Q5-B","t":"A geladeira passou a queimar diesel em seu compressor para manter o resfriamento.","r":"Quem usa o combustível é o conjunto gerador. A geladeira continua ligada a um circuito."},{"id":"F1Q5-C","t":"O gerador armazenou o frio que faltava e o conduziu pelo cabo elétrico.","r":"Os cabos alimentam o equipamento. A geladeira transfere energia térmica do interior para o ambiente."},{"id":"F1Q5-D","t":"A operação do gerador provou que a eletricidade anterior também vinha do diesel.","r":"O equipamento de reserva não informa a composição da rede antes da interrupção."}]}]},{"id":2,"title":"Investigando as Fontes","emoji":"🔍","botao":"🔍 Investigar","description":"Oito cartões, nove fontes para classificar e quatro desafios.","openingDialogue":"Descubra que recurso cada usina utiliza e quanto tempo leva para repô-lo.","closingDialogue":"Você já sabe separar o que se repõe do que se esgota. Mas ser renovável não quer dizer que a usina não cause impacto. Vamos ouvir a comunidade?","steps":[{"type":"lesson","lumi":"Cada usina começa por um recurso da natureza. Acompanhe o caminho de cada um.","cards":["C07","C08","C09","C10","C11","C12","C13","C14"]},{"type":"classify","lumi":"Agora é com você. Escolha a fonte e depois o grupo. Use o tempo de reposição do recurso. Se errar, leia a pista e tente outra vez.","hint":"O recurso volta no mesmo ritmo em que é usado ou sai de um estoque que acaba?","itens":[{"id":"R01","nome":"Calor do interior da Terra","emoji":"🌋","ren":true,"acerto":"É um fluxo renovável de calor, embora cada reservatório local exija manejo.","erro":"Calor do subsolo não é a queima de gás. Veja o cartão dos dois caminhos sem queima."},{"id":"R02","nome":"Petróleo","emoji":"🛢️","ren":false,"acerto":"A formação do petróleo é muito mais lenta que o consumo humano.","erro":"Ter origem em seres vivos antigos não o torna renovável. Compare os tempos de formação e de consumo."},{"id":"R03","nome":"Luz do Sol","emoji":"☀️","ren":true,"acerto":"O fluxo de radiação solar é renovável mesmo que não haja geração fotovoltaica à noite.","erro":"A noite interrompe a geração local. Ela não esgota um estoque de luz do Sol."},{"id":"R04","nome":"Urânio","emoji":"☢️","ren":false,"acerto":"O urânio vem de reservas minerais finitas. Não é fóssil.","erro":"Uma baixa emissão direta de carbono não repõe o minério extraído."},{"id":"R05","nome":"Bagaço de cana","emoji":"🌿","ren":true,"acerto":"Novas safras de cana podem repor a matéria orgânica em prazo compatível com o uso.","erro":"A queima libera gases. Para classificar a fonte, observe se há novo cultivo e reposição."},{"id":"R06","nome":"Gás natural","emoji":"🔥","ren":false,"acerto":"Os depósitos de gás fóssil não voltam a se formar na velocidade da extração.","erro":"A palavra natural não significa renovável. O gás deste caso vem de uma reserva fóssil."},{"id":"R07","nome":"Água dos rios","emoji":"💧","ren":true,"acerto":"O ciclo da água repõe o recurso. A vazão e a geração podem variar.","erro":"A seca altera a oferta. Pergunte se o rio participa do ciclo da água."},{"id":"R08","nome":"Carvão mineral","emoji":"⛏️","ren":false,"acerto":"Sua formação geológica é lenta em relação ao uso humano.","erro":"Diferencie carvão mineral de carvão vegetal. O mineral provém de jazidas."},{"id":"R09","nome":"Vento","emoji":"💨","ren":true,"acerto":"A energia do vento vem de um fluxo natural de ar em movimento.","erro":"O vento pode parar por um tempo sem ter sido consumido como o combustível de uma mina."}],"fim":"Confira os dois grupos. Explique por que o urânio e o calor interno da Terra receberam classificações diferentes."},{"type":"quiz","id":"F2Q1","foco":"Dados da matriz elétrica","pergunta":"Segundo a EPE (BEN 2026, ano-base 2025), a hidráulica respondeu por 51,2% da matriz elétrica brasileira, a eólica por 14,9% e a solar por 11,3%. Qual leitura é adequada?","hint":"Confira o ano, o recorte nacional e o que os percentuais representam.","certa":"F2Q1-D","ops":[{"id":"F2Q1-A","t":"A hidráulica respondeu por 51,2% de toda a energia usada nos transportes do Brasil.","r":"A tabela trata de eletricidade. A energia usada no transporte inclui combustíveis."},{"id":"F2Q1-B","t":"Naquele ano cada escola recebeu exatamente 14,9% de eletricidade eólica.","r":"Um valor nacional anual não determina a composição do fornecimento de uma escola em um horário."},{"id":"F2Q1-C","t":"A soma da eólica com a solar foi maior do que a parcela hidráulica.","r":"14,9 mais 11,3 resulta em 26,2 pontos de uma matriz de 100. Compare com 51,2."},{"id":"F2Q1-D","t":"A hidráulica teve a maior parcela em 2025, mas outras fontes também participaram.","r":"51,2% supera a metade. O restante inclui outras fontes. Esses valores podem mudar de ano para ano."}]},{"type":"quiz","id":"F2Q2","foco":"Recurso e território","pergunta":"Em uma região do Nordeste, medições mostram ventos frequentes e alta incidência de luz solar. Que par de projetos aproveita diretamente os dois recursos medidos?","hint":"Identifique o recurso específico necessário em cada instalação.","certa":"F2Q2-C","ops":[{"id":"F2Q2-A","t":"Uma PCH e uma central solar fotovoltaica.","r":"A luz favorece a central solar. Uma PCH exige avaliar o rio, a vazão e a queda."},{"id":"F2Q2-B","t":"Uma usina geotérmica e um parque eólico.","r":"Há dados de vento. Dias quentes e ensolarados não indicam um reservatório quente no subsolo."},{"id":"F2Q2-C","t":"Um parque eólico e uma central solar fotovoltaica.","r":"As medições se relacionam às pás e às células solares. Ainda faltam estudos do local e da comunidade."},{"id":"F2Q2-D","t":"Uma central de biomassa e uma PCH.","r":"Faltam informações sobre resíduos ou cultivos, sobre o rio e sobre o desnível disponível."}]},{"type":"quiz","id":"F2Q3","foco":"Ciclo a vapor com carvão","pergunta":"Uma termelétrica queima carvão mineral em uma caldeira e opera com uma turbina a vapor. Qual sequência descreve essa instalação?","hint":"Parta do que fornece calor à água no caso descrito.","certa":"F2Q3-A","ops":[{"id":"F2Q3-A","t":"A queima aquece a água. O vapor move a turbina, que aciona o gerador.","r":"A sequência envolve energia química, aquecimento, movimento e eletricidade."},{"id":"F2Q3-B","t":"A fissão fornece calor à água. O vapor move a turbina e o gerador.","r":"A parte final também pode ocorrer em uma usina nuclear. Nesta instalação o calor vem da queima de carvão."},{"id":"F2Q3-C","t":"A combustão dentro de um motor move os pistões ligados ao gerador.","r":"Esse é outro arranjo térmico possível, como em motores a gás. O enunciado descreve caldeira e vapor."},{"id":"F2Q3-D","t":"A água desce por um conduto e gira a turbina com a força de sua queda.","r":"Essa é uma descrição de geração hidráulica. O vapor citado é produzido com o aquecimento da água."}]},{"type":"quiz","id":"F2Q4","foco":"Conversão fotovoltaica","pergunta":"No telhado há painéis fotovoltaicos, um reservatório de água aquecida pelo Sol e uma bateria. Qual é a função específica das células fotovoltaicas?","hint":"Identifique o produto direto das células.","certa":"F2Q4-B","ops":[{"id":"F2Q4-A","t":"Transferir calor da radiação à água do reservatório.","r":"Essa função pertence ao coletor do aquecedor solar."},{"id":"F2Q4-B","t":"Converter a luz que incide no painel em energia elétrica.","r":"O efeito fotovoltaico permite a conversão direta, sem turbina a vapor."},{"id":"F2Q4-C","t":"Guardar energia química para devolver eletricidade depois do pôr do sol.","r":"Essa é a função da bateria. O painel sem luz não gera."},{"id":"F2Q4-D","t":"Concentrar o calor solar para formar vapor que movimenta a turbina.","r":"A geração heliotérmica pode usar essa via. O painel fotovoltaico opera por outro processo."}]}]},{"id":3,"title":"O Preço da Energia","emoji":"⚖️","botao":"⚖️ Analisar","description":"Cinco cartões, seis desafios e uma conversa da equipe.","openingDialogue":"Quem recebe eletricidade? Quem pode sofrer os efeitos da obra? Vamos ouvir a comunidade.","closingDialogue":"Cada usina traz benefícios e também mudanças para alguém. Com isso em mente, o Conselho Jovem pode montar um plano.","steps":[{"type":"lesson","lumi":"Toda usina muda alguma coisa no lugar onde é construída. Veja o que observar em cada uma.","cards":["C15","C16","C17","C18","C19"]},{"type":"quiz","id":"F3Q1","foco":"Qualidade do ar e investigação","pergunta":"Em um caso fictício, moradores relatam mais fumaça e incômodo respiratório após a abertura de uma térmica a carvão. Qual proposta investiga melhor uma possível relação?","hint":"Procure medições que testem a hipótese e considerem outras explicações.","certa":"F3Q1-C","ops":[{"id":"F3Q1-A","t":"Usar a quantidade de eletricidade gerada como medida direta da exposição dos moradores.","r":"A geração não informa quanto poluente alcançou cada rua. Ventos, filtros e distância interferem."},{"id":"F3Q1-B","t":"Contar relatos apenas na semana de maior fumaça e atribuir todos à usina.","r":"O relato merece atenção. Uma única semana não permite separar outras fontes e variações sazonais."},{"id":"F3Q1-C","t":"Comparar partículas no ar antes e depois da abertura, ali e em uma área parecida.","r":"A queima pode emitir partículas. Comparar períodos e locais, e procurar outras fontes de fumaça, ajuda a investigar a hipótese sem fechar a conclusão cedo demais."},{"id":"F3Q1-D","t":"Medir somente o vapor de água e usar o resultado como medida de fuligem.","r":"Vapor e partículas são diferentes. A hipótese sobre material particulado exige uma medição adequada."}]},{"type":"quiz","id":"F3Q2","foco":"Barragem e comunidade","pergunta":"Um projeto hidrelétrico prevê inundar margens onde há moradias e áreas de pesca. Qual análise considera a geração e as pessoas do lugar?","hint":"Conecte a obra prevista a uma mudança no rio e na vida de quem depende dele.","certa":"F3Q2-D","ops":[{"id":"F3Q2-A","t":"A renovação da água pelo ciclo hidrológico permite prever a manutenção das moradias.","r":"A reposição de água não evita que um reservatório ocupe áreas habitadas."},{"id":"F3Q2-B","t":"A geração sem queimar combustível permite dispensar o estudo da passagem dos peixes.","r":"A barragem pode interferir nessa passagem mesmo sem combustão."},{"id":"F3Q2-C","t":"O aumento de potência instalada indica quanto deve crescer a renda das famílias pescadoras.","r":"Potência não mede renda nem disponibilidade de peixes. É preciso analisar o território."},{"id":"F3Q2-D","t":"A usina pode fornecer eletricidade, mas o alagamento pode deslocar famílias e modificar a pesca.","r":"É preciso ouvir a comunidade, estudar alternativas de localização e avaliar como reduzir os danos."}]},{"type":"quiz","id":"F3Q3","foco":"Território eólico","pergunta":"Dois locais têm ventos semelhantes. Um fica próximo de casas e de uma rota de aves. O outro fica em área agrícola. Como comparar os projetos?","hint":"Que efeitos mudam conforme a posição das torres?","certa":"F3Q3-B","ops":[{"id":"F3Q3-A","t":"Usar a velocidade média do vento como indicador de aceitação dos moradores.","r":"Ela ajuda a estimar geração. A opinião dos moradores precisa ser levantada diretamente."},{"id":"F3Q3-B","t":"Estudar ruído, circulação de aves e uso da terra, além da energia que cada local pode fornecer.","r":"A eólica usa um recurso renovável, mas o local muda efeitos sobre pessoas, atividades e fauna."},{"id":"F3Q3-C","t":"Preferir a área agrícola considerando que a instalação não interfere no uso anterior da terra.","r":"Precisamos verificar acessos, atividades agrícolas e impactos antes de escolher o local."},{"id":"F3Q3-D","t":"Escolher o terreno mais perto das casas com base apenas no comprimento dos cabos.","r":"Cabos mais curtos podem reduzir alguns custos, mas isso não resolve as questões de ruído e fauna."}]},{"type":"pausa","lumi":"Vamos parar um pouco e pensar em quem vive perto de uma usina.","perguntas":["Escolha uma das usinas.","Quem se beneficia da geração?","Quem pode enfrentar uma mudança indesejada?","Que informação ajudaria a verificar essa mudança?"]},{"type":"quiz","id":"F3Q4","foco":"Estiagem","pergunta":"Com menos água disponível, a geração hidrelétrica diminuiu. Uma usina a gás com capacidade disponível foi acionada. Que efeito deve entrar na avaliação?","hint":"Compare o benefício de curto prazo com o recurso usado no complemento.","certa":"F3Q4-A","ops":[{"id":"F3Q4-A","t":"A usina a gás pode complementar o fornecimento, mas queima combustível fóssil e libera CO₂.","r":"A decisão pode reduzir o risco de interrupção e aumentar o uso de combustível e as emissões."},{"id":"F3Q4-B","t":"A geração a gás recompõe a água do reservatório no mesmo ritmo em que gera eletricidade.","r":"Reduzir o uso de água pode poupar o reservatório. O acionamento não produz chuva nem repõe a água retirada."},{"id":"F3Q4-C","t":"A mudança torna não renovável a água que permaneceu no rio durante a seca.","r":"A vazão varia. O recurso hídrico continua ligado ao ciclo da água."},{"id":"F3Q4-D","t":"O uso de duas tecnologias permite calcular a tarifa sem conhecer custos ou consumo.","r":"A composição das fontes é uma informação. Custos e volumes também são necessários."}]},{"type":"quiz","id":"F3Q5","foco":"Fissão e impactos","pergunta":"Uma turma compara geração a carvão e geração nuclear. As duas instalações usam vapor para mover turbinas. O que distingue a nuclear neste caso?","hint":"Identifique o que fornece calor e o tipo de resíduo.","certa":"F3Q5-D","ops":[{"id":"F3Q5-A","t":"O urânio se renova durante a reação, o que permite explorar a mina continuamente.","r":"A reserva de urânio é finita. Fissão não repõe o minério extraído."},{"id":"F3Q5-B","t":"O vapor sai da combustão do urânio e contém os mesmos resíduos da queima de carvão.","r":"A fissão do núcleo é diferente de uma combustão. Os materiais residuais requerem tratamentos diferentes."},{"id":"F3Q5-C","t":"A baixa emissão direta de carbono durante a operação resolve o destino dos rejeitos.","r":"Emissões diretas e gestão de rejeitos são critérios distintos. É preciso examinar os dois."},{"id":"F3Q5-D","t":"A fissão fornece calor com baixa emissão direta de carbono e deixa rejeitos radioativos.","r":"O processo dispensa a queima de carvão para fornecer calor. A gestão dos rejeitos permanece necessária."}]},{"type":"quiz","id":"F3Q6","foco":"Reposição da biomassa","pergunta":"Duas usinas queimam combustíveis. Uma usa carvão mineral. Outra aproveita bagaço de cana de cultivos renovados a cada safra. O que justifica tratar o bagaço como renovável?","hint":"Pense na reposição do material consumido e no tempo que ela leva.","certa":"F3Q6-C","ops":[{"id":"F3Q6-A","t":"O gás liberado pela cana queimada tem propriedades diferentes do CO₂ do carvão.","r":"O CO₂ é a mesma substância. A diferença está na origem e no tempo de reposição do recurso."},{"id":"F3Q6-B","t":"A transformação do bagaço em vapor recupera a matéria vegetal consumida.","r":"O vapor é de água aquecida. A planta precisa crescer novamente para repor a biomassa."},{"id":"F3Q6-C","t":"Novos cultivos podem repor a matéria vegetal em prazo compatível com o uso.","r":"A reposição sustenta a classificação. Queima, transporte e uso do solo ainda interferem nas emissões."},{"id":"F3Q6-D","t":"O aproveitamento de um resíduo demonstra que as emissões de todo o processo são nulas.","r":"Aproveitar resíduos pode ser vantajoso. Mesmo assim, a queima e o transporte precisam entrar na análise."}]}]},{"id":4,"title":"Energópolis do Futuro","emoji":"🏙️","botao":"🏙️ Projetar","description":"Quatro cartões, dois planos para comparar e quatro desafios.","openingDialogue":"O Conselho quer dois planos. Mude uma fonte de cada vez e defenda a escolha de vocês.","closingDialogue":"Você comparou planos e ouviu quem mora na cidade, {name}. Vamos ver como foi a missão?","steps":[{"type":"lesson","lumi":"Antes de gastar o orçamento, combine com o Conselho o que vale a pena perguntar.","cards":["C20","C21","C22","C23"]},{"type":"strategy","lumi":"Energópolis tem 200 mil habitantes, ventos fortes, sol intenso, um rio de médio porte e áreas de cultivo de cana. O Conselho reservou <strong>R$ 500 milhões<\/strong>. Teste dois planos com três fontes diferentes em cada um. Quanto sobra? O que melhora, o que piora e quem precisa ser ouvido?","hint":"Some os três custos antes de guardar o plano. No plano B, troque só uma fonte: assim fica mais fácil ver o que mudou."},{"type":"quiz","id":"F4Q1","foco":"Caminho até a escola","pergunta":"Uma escola está ligada à rede de distribuição e recebe energia de uma usina distante. Em qual ordem as etapas do percurso simplificado aparecem?","hint":"Comece na geração e termine na rede do bairro.","certa":"F4Q1-B","ops":[{"id":"F4Q1-A","t":"Usina, distribuição do bairro, transmissão em alta tensão, subestação redutora, escola.","r":"A distribuição do bairro atende os consumidores depois do transporte a longa distância."},{"id":"F4Q1-B","t":"Usina, transmissão em alta tensão, subestação redutora, distribuição local, escola.","r":"A transmissão conecta regiões. A subestação reduz a tensão e a rede local entrega a eletricidade."},{"id":"F4Q1-C","t":"Subestação redutora, usina, distribuição local, transmissão em alta tensão, escola.","r":"A usina é a origem neste percurso. A escola indicada está ligada à distribuição."},{"id":"F4Q1-D","t":"Usina, transmissão em alta tensão, escola, rede de distribuição, subestação redutora.","r":"A escola recebe eletricidade da rede de distribuição, depois dos ajustes de tensão."}]},{"type":"quiz","id":"F4Q2","foco":"Risco de interrupção","pergunta":"O Conselho combinou solar, eólica e biomassa. A previsão é de pouco vento depois do pôr do sol. Que análise ajuda a decidir se o plano atende a biblioteca?","hint":"Compare recursos disponíveis e demanda no mesmo período.","certa":"F4Q2-C","ops":[{"id":"F4Q2-A","t":"Somar o custo das três usinas e comparar apenas com o limite do orçamento.","r":"Um plano pode caber no orçamento sem produzir o suficiente em certo horário."},{"id":"F4Q2-B","t":"Usar a geração solar do meio-dia como previsão da produção solar noturna.","r":"À noite é preciso avaliar o apoio de outras fontes, armazenamento ou rede."},{"id":"F4Q2-C","t":"Comparar demanda noturna com oferta de biomassa, vento, rede e reservas disponíveis.","r":"A diversidade pode diminuir riscos. Para avaliar o atendimento, é preciso cruzar horários de consumo e de oferta."},{"id":"F4Q2-D","t":"Ler o índice de sustentabilidade como a fração de bibliotecas que terá eletricidade.","r":"Esse índice é uma regra fictícia. Ele não mede atendimento nem número de prédios."}]},{"type":"quiz","id":"F4Q3","foco":"Interpretação dos índices","pergunta":"Num exemplo do jogo, o plano A custa R$ 470 milhões e marca 80 em capacidade. O B custa R$ 370 milhões e marca 70. Que conclusão é defensável?","hint":"Separe uma diferença calculada de uma hipótese sobre pessoas.","certa":"F4Q3-A","ops":[{"id":"F4Q3-A","t":"B custa R$ 100 milhões a menos e perde 10 pontos de capacidade no modelo.","r":"A comparação usa os dados do jogo. Ainda falta avaliar a oferta de energia e ouvir os moradores."},{"id":"F4Q3-B","t":"A atende exatamente 80% dos habitantes e B atende 70% deles.","r":"O índice não foi calculado contando habitantes atendidos. Faltam dados de produção e consumo."},{"id":"F4Q3-C","t":"B custa menos, o que demonstra que ele terá a maior aprovação popular.","r":"O custo de implantação não mede opinião. Pergunte que grupos são afetados e como."},{"id":"F4Q3-D","t":"A apresenta capacidade maior, o que permite dispensar a avaliação dos efeitos no rio.","r":"Um índice maior não responde à pergunta sobre alterações ambientais ou sociais."}]},{"type":"quiz","id":"F4Q4","foco":"Decisão e rede","pergunta":"Mesmo em dias de boa geração, um bairro tem interrupções por falhas nos equipamentos da distribuição. A escola precisa de luz à noite. Qual plano responde melhor aos dois problemas?","hint":"Separe o problema de gerar do problema de entregar.","certa":"F4Q4-D","ops":[{"id":"F4Q4-A","t":"Ampliar a produção solar ao meio-dia e manter a rede local como está.","r":"Maior geração no horário de sol não repara a rede nem supre sozinha a noite."},{"id":"F4Q4-B","t":"Trocar lâmpadas por modelos eficientes e adiar a análise da distribuição.","r":"A eficiência ajuda no consumo, mas as falhas da rede precisam ser investigadas."},{"id":"F4Q4-C","t":"Substituir as fontes do sistema por uma usina maior ligada à mesma rede com falhas.","r":"A mudança de fonte deixa o problema de distribuição sem solução."},{"id":"F4Q4-D","t":"Corrigir a distribuição e verificar se há oferta para o consumo da noite.","r":"O plano enfrenta a falha de entrega e avalia se as fontes, a rede e o armazenamento atendem a biblioteca quando ela precisa."}]}]}],
+cartoes:{"C01":{"titulo":"A luz apagou. A energia sumiu?","texto":"A rede parou de fornecer eletricidade à escola. Ainda há luz do dia, pessoas em movimento e energia química nas baterias. Energia pode ser transferida e transformada. A energia total se conserva.","pausa":"O que ainda funciona na sua sala?","icone":"🔦","cor":"amber"},"C02":{"titulo":"Uma entrada e várias saídas","texto":"Um ventilador recebe energia elétrica. As pás e o ar se movem. Também há som e aquecimento. Para explicar uma transformação, procure o que entra e os efeitos que você percebe.","pausa":"Qual é o efeito desejado em uma lâmpada?","icone":"🔄","cor":"blue"},"C03":{"titulo":"Sem fio, com eletricidade","texto":"Uma pilha ou bateria em uso converte energia química em elétrica. O fone ligado usa essa eletricidade para produzir som. Um leque movido pela mão também desloca o ar, mas dispensa um circuito elétrico.","pausa":"O que aconteceria com o fone sem carga?","icone":"🎧","cor":"purple"},"C04":{"titulo":"Girar é uma possibilidade","texto":"Em muitas usinas, uma turbina ou um motor movimenta um gerador. Já as células fotovoltaicas convertem a luz diretamente em eletricidade. O painel dispensa o giro de uma turbina.","pausa":"Qual equipamento usa luz diretamente?","icone":"🌀","cor":"blue"},"C05":{"titulo":"Recurso, instalação e uso","texto":"Vento é o recurso. Um parque eólico reúne equipamentos que convertem energia do vento em elétrica. Na escola, uma lâmpada transforma eletricidade em luz e também aquece.","pausa":"Qual dessas etapas acontece dentro da escola?","icone":"🧭","cor":"green"},"C06":{"titulo":"Da usina à escola","texto":"Em um percurso comum, a eletricidade segue da usina por linhas de transmissão em alta tensão. Subestações próximas aos centros consumidores reduzem a tensão. A distribuição atende o bairro, e um transformador, muitas vezes no poste, reduz a tensão mais uma vez. Uma rede interligada recebe energia de muitas usinas.","pausa":"Olhar uma tomada revela a fonte?","icone":"🔌","cor":"amber","aviso":"<strong>Cuidado:<\/strong> a eletricidade da tomada, de 127 ou 220 volts, pode matar. Não abra tomadas nem mexa em fios. Chame uma pessoa adulta."},"C07":{"titulo":"O que significa renovável?","texto":"Um recurso renovável é reposto em tempo compatível com o uso humano ou vem de fluxos naturais. O Sol fornece luz, o vento é o ar em movimento e a água circula. A oferta pode mudar ao longo do dia e das estações.","pausa":"Uma seca torna a água não renovável?","icone":"♻️","cor":"green"},"C08":{"titulo":"Estoques que se esgotam","texto":"Carvão mineral, petróleo e gás natural fóssil levam muito tempo para se formar. O urânio também vem de reservas finitas, mas não é um combustível fóssil. Os quatro são não renováveis.","pausa":"Ser não renovável significa ter origem fóssil?","icone":"⛏️","cor":"red"},"C09":{"titulo":"Solar fotovoltaica","texto":"Células no painel convertem luz em eletricidade. Um aquecedor solar, por sua vez, usa a radiação para aquecer água. À noite, um painel fotovoltaico comum não gera. A escola pode usar a rede ou energia armazenada.","pausa":"Qual é a diferença entre painel e bateria?","icone":"☀️","cor":"amber"},"C10":{"titulo":"Eólica","texto":"O vento gira as pás de um aerogerador. O giro aciona um gerador. Para escolher um local, precisamos de medições de vento em diversos horários e de informações sobre a vizinhança e a fauna.","pausa":"Por que medir em mais de um dia?","icone":"💨","cor":"blue","aviso":"<strong>Compare:<\/strong> no ventilador, a eletricidade faz as pás girarem. No aerogerador, o vento gira as pás e o gerador produz eletricidade."},"C11":{"titulo":"Água em movimento","texto":"Em uma hidrelétrica, a água move turbinas ligadas a geradores. A queda disponível e a vazão, isto é, o volume de água que passa por unidade de tempo, influenciam a produção. Há usinas com diferentes tipos de reservatório.","pausa":"O que muda se passar menos água?","icone":"💧","cor":"blue"},"C12":{"titulo":"O bagaço da cana","texto":"Na usina do nosso cenário, a queima do bagaço aquece água. O vapor move a turbina ligada ao gerador. A biomassa pode ser renovada por novo cultivo. A queima libera gases e partículas, e a oferta depende da safra.","pausa":"Qual é o papel do replantio?","icone":"🌿","cor":"green"},"C13":{"titulo":"Mais de um caminho pelo calor","texto":"Em uma térmica a carvão com ciclo a vapor, a combustão aquece água e o vapor move a turbina. Já na antiga UTE Linhares, no Espírito Santo, motores a gás natural acionam geradores. As duas usam combustíveis fósseis.","pausa":"O que gira em cada caso?","icone":"🏭","cor":"red"},"C14":{"titulo":"Dois caminhos sem queima","texto":"Em uma central nuclear, a fissão de núcleos de urânio libera calor. Em uma geotérmica, o calor vem do interior da Terra. Em ambos os casos, o calor pode gerar vapor para uma turbina. O urânio é finito. O calor geotérmico é classificado como renovável.","pausa":"O mesmo processo final exige a mesma fonte?","icone":"🌋","cor":"purple"},"C15":{"titulo":"Usina a combustível fóssil","texto":"Uma usina a gás pode complementar a oferta quando há combustível e a instalação está disponível. A queima emite CO₂, que intensifica o efeito estufa. Na geração a carvão, partículas e outros poluentes também merecem atenção.","pausa":"O que medir no entorno?","icone":"🏭","cor":"red"},"C16":{"titulo":"Uma barragem muda o rio","texto":"A geração hidráulica usa água sem queimar combustível. Conforme o projeto, barragens podem mudar a passagem de peixes, alagar áreas e afetar o sustento das famílias. A decomposição em alguns reservatórios libera gases de efeito estufa.","pausa":"Quem deve participar da avaliação?","icone":"💧","cor":"blue"},"C17":{"titulo":"Sol, vento e território","texto":"Solar e eólica geram sem queima de combustível. A geração varia conforme a luz e o vento. A instalação pode ocupar áreas de outros usos. Ruído e efeitos sobre aves e morcegos dependem da localização das turbinas.","pausa":"Que informação sobre o local ajudaria?","icone":"💨","cor":"green"},"C18":{"titulo":"Urânio e resíduos","texto":"Uma central nuclear pode gerar de forma contínua por longos períodos e apresenta baixas emissões diretas de carbono na operação. É preciso planejar a segurança, as paradas e o manejo dos rejeitos radioativos.","pausa":"O que exige cuidado após a geração?","icone":"☢️","cor":"purple"},"C19":{"titulo":"Renovar e reduzir emissões","texto":"Novas plantas podem crescer e absorver CO₂. A queima da biomassa libera parte do carbono. Transporte, uso do solo e ritmo de reposição influenciam o balanço. A origem renovável, sozinha, não comprova emissões nulas.","pausa":"Quais etapas você investigaria?","icone":"🌿","cor":"green"},"C20":{"titulo":"Qual matriz vamos planejar?","texto":"A matriz energética inclui todos os usos de energia, como combustíveis de veículos. A matriz elétrica reúne as fontes usadas para obter eletricidade. É esta que o Conselho vai planejar. Fontes com limites diferentes podem se complementar.","pausa":"Qual matriz inclui o combustível do ônibus?","icone":"🗺️","cor":"amber"},"C21":{"titulo":"Três perguntas para o Conselho","texto":"O que muda para o ambiente? Quem recebe o benefício ou enfrenta o risco? Quanto custa? Os índices da simulação foram inventados para comparar planos. Precisamos também ouvir os moradores e conhecer o consumo.","pausa":"O que o placar não mede?","icone":"⚖️","cor":"green"},"C22":{"titulo":"A rede também conta","texto":"Uma cidade pode ter várias usinas e ainda sofrer um apagão se um trecho da rede falhar. Na transmissão, a alta tensão ajuda a reduzir perdas. A rede local distribui eletricidade. A escola também pode gerar uma parte no telhado.","pausa":"Por que só construir usinas pode ser insuficiente?","icone":"🔌","cor":"blue"},"C23":{"titulo":"Atender a escola em horários diferentes","texto":"À noite, a escola continua precisando de luz. Verifique as fontes disponíveis, o apoio da rede e o armazenamento. Para obter a mesma iluminação, equipamentos mais eficientes usam menos energia. Compare o mesmo serviço pelo mesmo tempo.","pausa":"O que você mudaria primeiro na biblioteca?","icone":"🌙","cor":"purple"}},
+sim:{"teto":500,"legenda":"Preços e índices fictícios. Cada índice é uma pontuação de 0 a 100 para comparar propostas neste jogo. Capacidade não informa a produção em megawatts-hora nem a parcela de moradores atendida. Satisfação não é uma pesquisa de opinião.","pergunta":"Os pesos e as notas são escolhas do jogo. Você mudaria algum deles? Com que evidência?","fontes":[{"id":"solar","nome":"Solar","emoji":"☀️","detalhe":"Painéis fotovoltaicos","custo":120,"ind":[95,80,70],"cuidado":"À noite, os painéis não geram: será preciso contar com outra fonte, com a rede ou com energia armazenada."},{"id":"eolica","nome":"Eólica","emoji":"💨","detalhe":"Parque eólico","custo":150,"ind":[90,75,80],"cuidado":"O vento varia, e é preciso medir em vários horários."},{"id":"hidro","nome":"PCH","emoji":"💧","detalhe":"Pequena central hidrelétrica no rio","custo":200,"ind":[70,85,90],"cuidado":"A PCH muda o rio, e quem vive da pesca precisa participar da decisão."},{"id":"biomassa","nome":"Biomassa","emoji":"🌿","detalhe":"Queima de resíduos de cana","custo":100,"ind":[75,70,60],"cuidado":"A queima dos resíduos libera gases e partículas, e a oferta fora da safra ainda precisa de atenção."},{"id":"gas","nome":"Gás natural","emoji":"🏭","detalhe":"Usina termelétrica a gás","custo":180,"ind":[20,40,95],"cuidado":"O gás pode complementar a oferta quando há combustível, mas é fóssil e a queima emite CO₂."},{"id":"nuclear","nome":"Nuclear","emoji":"☢️","detalhe":"Usina nuclear","custo":350,"ind":[50,30,98],"cuidado":""}],"nuclear":"Com a nuclear e as duas fontes mais baratas, biomassa e solar, o total é de R$ 570 milhões: 70 acima do limite. Isso vale só para o orçamento fictício deste jogo. Que troca faz o plano caber?","falas":[["Joana","Minha família vive da pesca. O que precisamos saber sobre o rio antes de escolher onde gerar energia?"],["Pedro","A biblioteca continua aberta depois de escurecer. E se hoje houver pouco vento e o rio estiver baixo?"]]},
+get score(){return this.ps.reduce((a,b)=>a+Math.max(0,b),0)},
+get usadas(){return Object.keys(this.dicas).length},
+maximo(f){return this.phases[f].steps.reduce((t,s)=>t+(s.type==='quiz'?this.PTS[f]:s.type==='scene'?80:s.type==='classify'?180:s.type==='strategy'?100:0),0)},
+nome(t){return t.replace(/, \{name\}/g,this.name?', '+esc(this.name):'')},
 
-// ============================================
-// DADOS DO CERTIFICADO (texto exato do GDD)
-// ============================================
-certData:{
-  // Encerramento narrativo por faixa
-  narratives:{
-    diamond:"Você conseguiu, {name}! Energópolis está brilhando de novo — e com uma matriz mais limpa e diversificada do que nunca! Graças às suas decisões, a cidade agora tem energia segura, sustentável e acessível para todos. O Conselho Jovem de Energia está orgulhoso. Eu recarreguei minha bateria por completo e estou mais forte que nunca! Você provou que conhecimento e responsabilidade caminham juntos. O futuro de Energópolis está em boas mãos! ⚡",
-    gold:"Energópolis voltou a funcionar, {name}! Suas escolhas trouxeram a luz de volta para a cidade e minha bateria está quase cheia. Alguns desafios foram difíceis, mas você mostrou que entende como a energia funciona e por que as decisões importam. Com um pouco mais de estudo sobre os impactos de cada fonte, você estará pronto(a) para liderar qualquer conselho de energia! ⚡",
-    silver:"A luz está voltando aos poucos em Energópolis, {name}! Minha bateria recarregou o suficiente para manter a cidade funcionando. Você enfrentou todos os desafios e isso mostra coragem. Alguns conceitos sobre fontes de energia e seus impactos ainda podem ser revisados — que tal jogar novamente para fortalecer esses conhecimentos? Energópolis precisa de você! ⚡",
-    bronze:"Ei, {name}, não desanime! Energópolis ainda precisa de ajuda e eu sei que você pode fazer melhor. Cada erro é uma oportunidade de aprender algo novo sobre energia. Minha bateria ficou fraquinha, mas não apagou — e isso é o que importa. Revise os cards de estudo com calma e tente de novo. A cidade está esperando por você! ⚡"
-  },
-  // Mensagens por faixa no certificado
-  messages:{
-    diamond:"Desempenho excepcional! Você domina os conceitos de fontes de energia, seus impactos e a importância da diversificação da matriz energética. Verdadeiro(a) Mestre da Energia Sustentável!",
-    gold:"Ótimo desempenho! Você compreende bem as fontes de energia e seus impactos. Revise os pontos sobre impactos socioambientais e planejamento energético para alcançar a excelência.",
-    silver:"Bom trabalho! Você conhece os fundamentos da energia, mas alguns conceitos sobre classificação de fontes e análise de impactos merecem revisão. Jogue novamente para consolidar!",
-    bronze:"Você completou a missão e isso já é um grande passo! Os conceitos de energia são desafiadores. Releia os cards de estudo e jogue novamente — você vai se surpreender com o quanto já aprendeu."
-  },
-  // O que você aprendeu
-  learned:[
-    "⚡ O que é energia e como ela se transforma de uma forma para outra",
-    "🔌 O caminho da energia elétrica — da usina até sua casa",
-    "♻️ A diferença entre fontes renováveis e não renováveis",
-    "⚖️ Os impactos ambientais e sociais de cada tipo de fonte",
-    "🏙️ A importância de diversificar a matriz energética para garantir segurança e sustentabilidade"
-  ]
-},
+/* ===== PROGRESSO NESTE APARELHO (sem o nome) ===== */
+CH:'energopolis_v2',
+salva(passo){try{localStorage.setItem(this.CH,JSON.stringify({v:2,fase:this.phase,passo,ps:this.ps,dicas:this.dicas,rever:this.rever,planos:this.planos,melhor:this.melhor}))}catch(e){}},
+le(){try{const d=JSON.parse(localStorage.getItem(this.CH));return d&&d.v===2&&this.phases[d.fase]&&Array.isArray(d.ps)&&d.ps.length===4&&d.passo<=this.phases[d.fase].steps.length?d:null}catch(e){return null}},
+apaga(){try{localStorage.removeItem(this.CH)}catch(e){}},
 
-// ============================================
-// INICIALIZAÇÃO
-// ============================================
 init(){
-  const ni=document.getElementById('playerName'),sb=document.getElementById('btnStart');
-  ni.addEventListener('input',()=>{sb.disabled=ni.value.trim().length<2});
-  ni.addEventListener('keydown',e=>{if(e.key==='Enter'&&!sb.disabled)sb.click()});
-  sb.addEventListener('click',()=>{SFX.init();SFX.play('click');G.name=ni.value.trim();G.start()});
-  document.getElementById('soundToggle').addEventListener('click',()=>{SFX.on=!SFX.on;document.getElementById('soundToggle').textContent=SFX.on?'🔊':'🔇';if(SFX.on)SFX.play('click')});
+  const ni=$('playerName'),comeca=novo=>{SFX.init();SFX.play('click');this.name=ni.value.trim();const d=novo?null:this.le();if(d)this.retoma(d);else{this.apaga();this.start()}};
+  const d=this.le();
+  if(d){$('retomada').classList.remove('hidden');$('btnStart').classList.add('hidden');$('retomadaTexto').textContent='Há uma missão guardada neste aparelho, na fase '+(d.fase+1)+': '+this.phases[d.fase].title+'. Quer continuar?'}
+  $('btnStart').addEventListener('click',()=>comeca(true));
+  $('btnRetomar').addEventListener('click',()=>comeca(false));
+  $('btnNova').addEventListener('click',()=>comeca(true));
+  $('btnApagar').addEventListener('click',()=>{this.apaga();$('retomada').classList.add('hidden');$('btnStart').classList.remove('hidden');$('avisoApagado').textContent='Progresso apagado deste aparelho.';$('btnStart').focus()});
+  ni.addEventListener('keydown',e=>{if(e.key==='Enter')(d&&!$('retomada').classList.contains('hidden')?$('btnRetomar'):$('btnStart')).click()});
+  const st=$('soundToggle');
+  st.addEventListener('click',()=>{SFX.on=!SFX.on;st.textContent=SFX.on?'🔊':'🔇';st.setAttribute('aria-label',SFX.on?'Som ligado. Toque para desligar':'Som desligado. Toque para ligar');if(SFX.on)SFX.play('click')});
+  $('btnCartoes').addEventListener('click',()=>this.abreCartoes());
+  $('btnFechar').addEventListener('click',()=>$('dlgCartoes').close());
 },
+start(){Object.assign(this,{phase:0,step:0,ps:[0,0,0,0],dicas:{},rever:[],planos:{},melhor:[0,0,0,0]});this.showPhaseIntro()},
+retoma(d){Object.assign(this,{phase:d.fase,step:d.passo,ps:d.ps,dicas:d.dicas||{},rever:d.rever||[],planos:d.planos||{},melhor:d.melhor||[0,0,0,0]});if(d.passo)this.nextStep();else this.showPhaseIntro()},
 
-start(){this.phase=0;this.step=0;this.score=0;this.ps=[0,0,0,0];this.hints=0;this.showPhaseIntro()},
+showScreen(id,foco){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');window.scrollTo({top:0,behavior:'instant'});if(foco)$(foco).focus({preventScroll:true})},
+updateHeader(){$('gameHeader').classList.add('visible');$('headerPhase').textContent='FASE '+(this.phase+1)+' — '+this.phases[this.phase].title;$('headerScore').textContent=this.score},
+/* rola só o necessário para o retorno e o botão aparecerem */
+mostra(el){requestAnimationFrame(()=>{const r=el.getBoundingClientRect(),topo=70,sobra=r.bottom+70-innerHeight;let d=0;if(sobra>0)d=Math.min(sobra,r.top-topo);else if(r.top<topo)d=r.top-topo;if(d)window.scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})})},
+lumi(t){return '<div class="lumi-container"><div class="lumi-bubble"><div class="lumi-avatar" aria-hidden="true">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+t+'</div></div></div>'},
+topo(){const p=this.phases[this.phase],n=p.steps.length;return '<div class="quiz-progress"><span>Fase '+p.id+'</span><div class="quiz-progress-bar" aria-hidden="true"><div class="quiz-progress-fill" style="width:'+(this.step/n*100)+'%"></div></div><span>Etapa '+(this.step+1)+' de '+n+'</span></div>'},
+fb(tipo,icone,t){return '<div class="feedback '+tipo+'"><span class="feedback-icon" aria-hidden="true">'+icone+'</span><div class="fb-text">'+t+'</div></div>'},
+segue(){this.step++;this.nextStep()},
+seguinte(id){return '<button type="button" class="btn btn-success btn-block mt-2 hidden" id="'+id+'" onclick="G.segue()" style="margin-left:auto;margin-right:auto">Continuar ▶</button>'},
+anota(id){if(!this.rever.includes(id))this.rever.push(id)},
 
-showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})},
+/* ===== DICAS: 10 no jogo todo; reabrir não gasta ===== */
+dicaHTML(){return '<div style="text-align:center"><button type="button" class="hint-btn" id="hintBtn" onclick="G.useHint()"></button></div><div id="hintArea" role="status"></div>'},
+dicaTexto(){const b=$('hintBtn');if(!b)return;const r=this.mh-this.usadas,k=this.chave();b.textContent=this.dicas[k]?'💜 Ver a dica de novo':'💜 Pedir dica (restam '+r+')';b.disabled=!this.dicas[k]&&r<=0},
+chave(){return this.phase+'-'+this.step},
+useHint(){const k=this.chave();if(!this.dicas[k]){if(this.usadas>=this.mh)return;this.dicas[k]=1;this.salvaDicas()}$('hintArea').innerHTML='<div class="hint-box"><span aria-hidden="true">💡</span><span>'+this.phases[this.phase].steps[this.step].hint+'</span></div>';this.dicaTexto();SFX.play('hint')},
+salvaDicas(){const d=this.le();if(d){d.dicas=this.dicas;try{localStorage.setItem(this.CH,JSON.stringify(d))}catch(e){}}},
 
-updateHeader(){document.getElementById('gameHeader').classList.add('visible');document.getElementById('headerPhase').textContent='FASE '+(this.phase+1)+' — '+this.phases[this.phase].title;document.getElementById('headerScore').textContent=this.score},
+addScore(p){this.ps[this.phase]=Math.max(0,this.ps[this.phase]+p);$('headerScore').textContent=this.score;if(!p)return;const e=document.createElement('div');e.className='score-pop '+(p>0?'positive':'negative');e.setAttribute('aria-hidden','true');e.textContent=p>0?'+'+p:p;e.style.left='50%';e.style.top='40%';document.body.appendChild(e);setTimeout(()=>e.remove(),1000)},
 
-// ============================================
-// INTRO DA FASE
-// ============================================
+/* ===== FASES ===== */
 showPhaseIntro(){
-  const p=this.phases[this.phase];
-  this.step=0;
-  this.updateHeader();
-  const dlg=p.openingDialogue.replace(/\{name\}/g,this.name);
-  const btns=['🔦 Começar','🔍 Investigar','⚖️ Analisar','🏙️ Projetar'];
-  document.getElementById('phaseIntroContent').innerHTML=
-    '<div style="font-size:3.5rem;margin-bottom:14px;animation:bounceIn .6s ease">'+p.emoji+'</div>'+
-    '<div class="phase-number">Fase '+p.id+' de 4</div>'+
-    '<h2 class="phase-title">'+p.title+'</h2>'+
-    '<p class="phase-desc">'+p.description+'</p>'+
-    '<div class="lumi-container"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+dlg+'</div></div></div>'+
-    '<button class="btn btn-primary btn-lg mt-3" onclick="G.nextStep()">'+btns[this.phase]+'</button>';
-  this.showScreen('screenPhaseIntro');
-  SFX.play('up');
+  const p=this.phases[this.phase],i=this.phase;this.step=0;this.salva(0);this.updateHeader();
+  $('phaseIntroContent').innerHTML='<div style="font-size:3.5rem;margin-bottom:14px" aria-hidden="true">'+p.emoji+'</div><div class="phase-number">Fase '+p.id+' de 4</div><h2 class="phase-title">'+p.title+'</h2><p class="phase-desc" style="margin-bottom:8px">'+p.description+'</p>'+this.lumi(this.nome(p.openingDialogue))+
+  '<p class="regra">Cada pergunta certa vale '+this.PTS[i]+' pontos.'+(this.PEN[i]?' O erro tira '+this.PEN[i]+'.':' O erro não tira pontos.')+' Pedir dica não tira pontos.</p><button type="button" class="btn btn-primary btn-lg mt-3" onclick="G.nextStep()">'+p.botao+'</button>';
+  this.showScreen('screenPhaseIntro','phaseIntroContent');SFX.play('up');
 },
-
 nextStep(){
   const p=this.phases[this.phase];
   if(this.step>=p.steps.length){this.showPhaseResults();return}
-  const s=p.steps[this.step],a=document.getElementById('gameplayArea');
-  const handlers={lesson:()=>this.renderLesson(s,a),scene:()=>this.renderScene(s,a),quiz:()=>this.renderQuiz(s,a),classify:()=>this.renderClassify(s,a),strategy:()=>this.renderStrategy(s,a)};
-  handlers[s.type]();
-  this.showScreen('screenGameplay');
-  this.updateHeader();
-  SFX.play('click');
+  this.salva(this.step);
+  const s=p.steps[this.step],a=$('gameplayArea');
+  this[{lesson:'renderLesson',scene:'renderScene',quiz:'renderQuiz',classify:'renderClassify',pausa:'renderPausa',strategy:'renderStrategy'}[s.type]](s,a);
+  this.dicaTexto();this.updateHeader();this.showScreen('screenGameplay','gameplayArea');SFX.play('click');
 },
 
-// ============================================
-// RENDERIZAR CARDS
-// ============================================
+/* ===== CARTÕES ===== */
+cartao(c){return '<div class="lesson-card"><div class="lesson-card-header"><div class="lesson-card-icon '+c.cor+'" aria-hidden="true">'+c.icone+'</div><h3 class="lesson-card-title">'+c.titulo+'</h3></div><div class="lesson-card-body">'+c.texto+(c.aviso?'<div class="lesson-card-example">'+c.aviso+'</div>':'')+'<div class="lesson-card-highlight"><strong>Pense:</strong> '+c.pausa+'</div></div></div>'},
 renderLesson(s,a){
-  const p=this.phases[this.phase];
-  let idx=0;
-  const render=()=>{
-    let h='<div class="quiz-progress"><span>Fase '+p.id+'</span><div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:'+(this.step/p.steps.length*100)+'%"></div></div><span>'+(this.step+1)+'/'+p.steps.length+'</span></div>';
-    h+='<div class="lumi-container"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+s.lumiText.replace(/\{name\}/g,this.name)+'</div></div></div>';
-    h+='<div class="lesson-cards">';
-    for(let i=0;i<=idx&&i<s.cards.length;i++){
-      const c=s.cards[i];
-      h+='<div class="lesson-card" style="animation-delay:'+i*.08+'s"><div class="lesson-card-header"><div class="lesson-card-icon '+c.color+'">'+c.icon+'</div><div class="lesson-card-title">'+c.title+'</div></div><div class="lesson-card-body">'+c.body;
-      if(c.highlight)h+='<div class="lesson-card-highlight">'+c.highlight+'</div>';
-      if(c.example)h+='<div class="lesson-card-example">'+c.example+'</div>';
-      h+='</div></div>';
-    }
-    h+='</div><div class="lesson-nav"><div class="lesson-dots">'+s.cards.map((_,i)=>'<div class="lesson-dot '+(i<idx?'done':i===idx?'active':'')+'"></div>').join('')+'</div>';
-    if(idx<s.cards.length-1)h+='<button class="btn btn-primary btn-sm" onclick="G._lnx()">Próximo card ▶</button>';
-    else h+='<button class="btn btn-success btn-sm" onclick="G.step++;G.nextStep()">✅ Entendi! Continuar</button>';
-    h+='</div>';
-    a.innerHTML=h;
-  };
-  this._lnx=()=>{idx++;render();SFX.play('click')};
-  render();
+  let idx=0;const cs=s.cards.map(id=>this.cartoes[id]);
+  a.innerHTML=this.topo()+this.lumi(this.nome(s.lumi))+'<div class="lesson-cards" id="pilha"></div><div class="lesson-nav"><span class="text-sm" id="contaCartao"></span><button type="button" class="btn btn-primary btn-sm" id="proxCartao"></button></div>';
+  const poe=()=>{const d=document.createElement('div');d.innerHTML=this.cartao(cs[idx]);const el=d.firstChild;el.tabIndex=-1;$('pilha').appendChild(el);$('contaCartao').textContent='Cartão '+(idx+1)+' de '+cs.length;const fim=idx===cs.length-1;$('proxCartao').textContent=fim?'✅ Li os cartões. Continuar':'Próximo cartão ▶';$('proxCartao').className='btn btn-sm '+(fim?'btn-success':'btn-primary');return el};
+  poe();
+  $('proxCartao').onclick=()=>{if(idx===cs.length-1){this.segue();return}idx++;const el=poe();SFX.play('click');el.focus({preventScroll:true});const y=el.getBoundingClientRect().top-70;window.scrollBy({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
 },
+lidos(){const v=[];this.phases.forEach((p,f)=>p.steps.forEach((s,i)=>{if(s.type==='lesson'&&(f<this.phase||(f===this.phase&&i<=this.step)))v.push(...s.cards)}));return v},
+abreCartoes(){const v=this.lidos();$('listaCartoes').innerHTML=v.map(id=>this.cartao(this.cartoes[id])).join('');$('dlgCartoes').showModal();$('dlgCartoes').scrollTop=0},
 
-// ============================================
-// RENDERIZAR CENA (com feedbacks individuais)
-// ============================================
+/* ===== CASA ===== */
 renderScene(s,a){
-  const p=this.phases[this.phase];
-  const tot=s.sceneItems.filter(i=>i.electric).length;
-  let found=0,ck=new Set();
-  let h='<div class="quiz-progress"><span>Fase '+p.id+'</span><div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:'+(this.step/p.steps.length*100)+'%"></div></div><span>'+(this.step+1)+'/'+p.steps.length+'</span></div>';
-  h+='<div class="lumi-container"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+s.lumiText+'</div></div></div>';
-  h+='<button class="hint-btn" id="sceneHintBtn" onclick="G.useHint()">💜 Dica ('+(this.mh-this.hints)+' restantes)</button><div id="hintArea"></div>';
-  h+='<div class="energy-meter"><div class="meter-label"><span>🔋 Bateria da Lumi</span><span id="meterPct">0%</span></div><div class="meter-bar"><div class="meter-fill" id="meterFill" style="width:0%"></div></div></div>';
-  h+='<div class="scene-container">';
-  s.sceneItems.forEach((it,i)=>{
-    h+='<div class="scene-item" data-i="'+i+'" style="left:'+it.x+';top:'+it.y+'"><span>'+it.emoji+'</span><span class="item-label">'+it.label+'</span></div>';
-  });
-  h+='<div class="scene-label">🏠 Casa em Energópolis — encontre os '+tot+' objetos elétricos!</div></div>';
-  h+='<div id="sceneFb"></div>';
-  h+='<button class="btn btn-success btn-block mt-2 hidden" id="sceneNx" onclick="G.step++;G.nextStep()">Continuar ▶</button>';
-  a.innerHTML=h;
-
-  // Armazenar dica da cena para o botão
-  this._currentHint=s.hint;
-
-  a.querySelectorAll('.scene-item').forEach(el=>{
-    el.addEventListener('click',()=>{
-      const i=+el.dataset.i;
-      if(ck.has(i))return;
-      ck.add(i);
-      const it=s.sceneItems[i];
-      if(it.electric){
-        found++;
-        el.classList.add('found');
-        const pc=Math.round(found/tot*100);
-        document.getElementById('meterFill').style.width=pc+'%';
-        document.getElementById('meterPct').textContent=pc+'%';
-        // Feedback individual do GDD
-        document.getElementById('sceneFb').innerHTML='<div class="feedback correct"><span class="feedback-icon">✅</span><div class="fb-text">'+it.feedback+'</div></div>';
-        this.addScore(10);
-        SFX.play('ok');
-        if(found>=tot)setTimeout(()=>{
-          document.getElementById('sceneFb').innerHTML='<div class="feedback correct"><span class="feedback-icon">🎉</span><div class="fb-text">Todos os <strong>'+tot+' objetos elétricos</strong> encontrados! Bateria recarregada!</div></div>';
-          document.getElementById('sceneNx').classList.remove('hidden');
-        },500);
-      }else{
-        el.classList.add('wrong-click','dismissed');
-        setTimeout(()=>el.classList.remove('wrong-click'),400);
-        // Feedback individual do GDD
-        document.getElementById('sceneFb').innerHTML='<div class="feedback wrong"><span class="feedback-icon">❌</span><div class="fb-text">'+it.feedback+'</div></div>';
-        SFX.play('no');
-      }
-    });
-  });
+  const tot=s.itens.filter(i=>i.sim).length;let achados=0,errados=0;const vistos=new Set();
+  a.innerHTML=this.topo()+this.lumi(s.lumi)+this.dicaHTML()+'<div class="energy-meter"><div class="meter-label"><span>🔋 Bateria da Lumi</span><span id="meterPct">0 de '+tot+' objetos</span></div><div class="meter-bar" aria-hidden="true"><div class="meter-fill" id="meterFill" style="width:0%"></div></div></div><div class="casa" role="group" aria-label="Casa em Energópolis"></div><div id="retorno"><div id="sceneFb" role="status"></div>'+this.seguinte('sceneNx')+'</div>';
+  const casa=a.querySelector('.casa');
+  mistura(s.itens).forEach(it=>{const b=document.createElement('button');b.type='button';b.className='objeto';b.dataset.id=it.id;b.innerHTML='<span class="emoji" aria-hidden="true">'+it.emoji+'</span><span>'+it.nome+'</span><span class="estado"></span>';
+    b.onclick=()=>{const novo=!vistos.has(it.id);vistos.add(it.id);let t='<strong>'+it.nome+'.</strong> '+it.retorno;
+      if(it.sim){if(novo){achados++;b.classList.add('sim');b.querySelector('.estado').textContent='✓ usa';this.addScore(10);SFX.play('ok');$('meterFill').style.width=achados/tot*100+'%';$('meterPct').textContent=achados+' de '+tot+' objetos'}}
+      else if(novo){errados++;b.classList.add('nao');b.querySelector('.estado').textContent='✕ não usa';this.anota('cena-'+it.id);SFX.play('no')}
+      t='<p>'+t+'</p>';
+      if(achados===tot&&$('sceneNx').classList.contains('hidden')){$('sceneNx').classList.remove('hidden');this.salva(this.step+1);t+='<p><strong>Os '+tot+' objetos foram encontrados e a bateria está cheia'+(errados?'. Você reviu '+errados+(errados>1?' escolhas':' escolha')+' no caminho':'')+'.</strong></p><p>'+s.fim+'</p>'}
+      $('sceneFb').innerHTML=this.fb(it.sim?'correct':'wrong',it.sim?'✅':'🔎',t);this.mostra($('retorno'))};
+    casa.appendChild(b)});
 },
 
-// ============================================
-// RENDERIZAR QUIZ (com feedbacks individuais)
-// ============================================
+/* ===== PERGUNTAS ===== */
 renderQuiz(s,a){
-  const p=this.phases[this.phase];
-  let h='<div class="quiz-progress"><span>Fase '+p.id+'</span><div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:'+(this.step/p.steps.length*100)+'%"></div></div><span>'+(this.step+1)+'/'+p.steps.length+'</span></div>';
-  h+='<div class="lumi-container"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+s.lumiText.replace(/\{name\}/g,this.name)+'</div></div></div>';
-  h+='<button class="hint-btn" id="quizHintBtn" onclick="G.useHint()">💜 Dica ('+(this.mh-this.hints)+' restantes)</button><div id="hintArea"></div>';
-  h+='<div class="card">';
-  if(s.context)h+='<div class="quiz-context">'+s.context+'</div>';
-  h+='<div class="quiz-question">'+s.question+'</div>';
-  h+='<div class="quiz-options">';
-  s.options.forEach((o,i)=>{
-    h+='<button class="quiz-option" data-i="'+i+'" onclick="G.ansQuiz('+i+')"><span class="opt-letter">'+String.fromCharCode(65+i)+'</span><span>'+o+'</span></button>';
-  });
-  h+='</div></div>';
-  h+='<div id="quizFb"></div>';
-  h+='<button class="btn btn-success btn-block mt-2 hidden" id="quizNx" onclick="G.step++;G.nextStep()">Continuar ▶</button>';
-  a.innerHTML=h;
-  // Armazenar dica para o botão
-  this._currentHint=s.hint;
+  const qs=this.phases[this.phase].steps.filter(x=>x.type==='quiz'),n=qs.indexOf(s)+1;
+  this._ops=mistura(s.ops);
+  a.innerHTML=this.topo()+this.dicaHTML()+'<div class="card"><p class="text-sm text-muted">Desafio '+n+' de '+qs.length+'</p><h2 class="quiz-question">'+s.pergunta+'</h2><div class="quiz-options">'+this._ops.map((o,i)=>'<button type="button" class="quiz-option" data-id="'+o.id+'" onclick="G.ansQuiz('+i+')"><span class="opt-letter" aria-hidden="true">'+'ABCD'[i]+'</span><span class="opt-text">'+o.t+'<span class="marca"></span></span></button>').join('')+'</div></div><div id="retorno"><div id="quizFb" role="status"></div>'+this.seguinte('quizNx')+'</div>';
+},
+ansQuiz(i){
+  const s=this.phases[this.phase].steps[this.step],pts=this.PTS[this.phase],pen=this.PEN[this.phase],o=this._ops[i],certa=this._ops.find(x=>x.id===s.certa),ok=o===certa;
+  document.querySelectorAll('.quiz-option').forEach((b,k)=>{b.disabled=true;const x=this._ops[k];if(x===certa){b.classList.add('correct');b.querySelector('.marca').textContent='✓ Resposta certa'}else if(x===o){b.classList.add('wrong');b.querySelector('.marca').textContent='✕ Sua escolha'}else b.classList.add('apagada')});
+  if(ok){this.addScore(pts);SFX.play('ok')}else{if(pen)this.addScore(-pen);this.anota(s.id);SFX.play('no')}
+  $('quizFb').innerHTML=ok?this.fb('correct','✅','<p><strong>Certo! +'+pts+' pontos.</strong> '+o.r+'</p>'):this.fb('wrong','🔎','<p><strong>Vamos rever'+(pen?' (−'+pen+' pontos)':'')+'.</strong> '+o.r+'</p><p><strong>Resposta certa:</strong> '+certa.t+' '+certa.r+'</p>');
+  $('quizNx').classList.remove('hidden');this.salva(this.step+1);this.mostra($('retorno'));
 },
 
-// Responder quiz com feedback individual
-ansQuiz(sel){
-  const s=this.phases[this.phase].steps[this.step];
-  const cor=s.correct;
-  const pts=[10,20,30,50][this.phase];
-  const pen=[0,5,10,20][this.phase];
-  const os=document.querySelectorAll('.quiz-option');
-  os.forEach(o=>o.disabled=true);
-  const btn=os[sel];
-
-  // Feedback individual do GDD (cada alternativa tem seu feedback)
-  const fb=s.feedbacks[sel];
-  const isCorrect=(sel===cor);
-
-  if(isCorrect){
-    btn.classList.add('correct');
-    document.getElementById('quizFb').innerHTML='<div class="feedback correct"><span class="feedback-icon">✅</span><div class="fb-text">'+fb+' <strong>+'+pts+' pts</strong></div></div>';
-    this.addScore(pts);
-    SFX.play('ok');
-  }else{
-    btn.classList.add('wrong');
-    os[cor].classList.add('correct');
-    document.getElementById('quizFb').innerHTML='<div class="feedback wrong"><span class="feedback-icon">❌</span><div class="fb-text">'+fb+(pen?' <strong>-'+pen+' pts</strong>':'')+'</div></div>';
-    if(pen)this.addScore(-pen);
-    SFX.play('no');
-  }
-  document.getElementById('quizNx').classList.remove('hidden');
-},
-
-// ============================================
-// RENDERIZAR CLASSIFICAÇÃO (com feedbacks individuais)
-// ============================================
+/* ===== CLASSIFICAÇÃO ===== */
 renderClassify(s,a){
-  const p=this.phases[this.phase];
-  this._cs=null;this._cc=0;this._ct=s.items.length;this._cp=0;
-  let h='<div class="quiz-progress"><span>Fase '+p.id+'</span><div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:'+(this.step/p.steps.length*100)+'%"></div></div><span>'+(this.step+1)+'/'+p.steps.length+'</span></div>';
-  h+='<div class="lumi-container"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+s.lumiText+'</div></div></div>';
-  h+='<button class="hint-btn" id="clHintBtn" onclick="G.useHint()">💜 Dica ('+(this.mh-this.hints)+' restantes)</button><div id="hintArea"></div>';
-  h+='<p class="text-sm text-muted text-center mb-2">Toque em uma fonte, depois na categoria:</p>';
-  h+='<div class="drag-zone">';
-  s.items.forEach((it,i)=>{h+='<button class="drag-item" data-i="'+i+'" onclick="G.selCl(this)">'+it.name+'</button>';});
-  h+='</div>';
-  h+='<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0">';
-  h+='<div class="drop-target" onclick="G.dropCl(true)"><div class="drop-target-label renewable">♻️ RENOVÁVEL</div><div id="renItems"></div></div>';
-  h+='<div class="drop-target" onclick="G.dropCl(false)"><div class="drop-target-label non-renewable">🚫 NÃO RENOVÁVEL</div><div id="nrenItems"></div></div>';
-  h+='</div>';
-  h+='<div id="clFb"></div>';
-  h+='<button class="btn btn-success btn-block mt-2 hidden" id="clNx" onclick="G.step++;G.nextStep()">Continuar ▶</button>';
-  a.innerHTML=h;
-  this._currentHint=s.hint;
-  this._classifyItems=s.items;
+  this._cl={sel:null,tent:{},postas:0,primeira:0,revistas:[]};
+  a.innerHTML=this.topo()+this.lumi(s.lumi)+this.dicaHTML()+'<div class="fontes" role="group" aria-label="Fontes para classificar">'+mistura(s.itens).map(i=>'<button type="button" class="fonte" aria-pressed="false" data-id="'+i.id+'" onclick="G.selCl(this)"><span aria-hidden="true">'+i.emoji+'</span> '+i.nome+'</button>').join('')+'</div><div class="grupos"><div class="grupo"><button type="button" class="grupo-btn" disabled onclick="G.dropCl(true)">♻️ Renovável</button><ul id="g1"></ul></div><div class="grupo"><button type="button" class="grupo-btn" disabled onclick="G.dropCl(false)">⛏️ Não renovável</button><ul id="g0"></ul></div></div><div id="retorno"><div id="clFb" role="status">'+this.fb('info','👆','Toque em uma fonte e depois no grupo dela.')+'</div>'+this.seguinte('clNx')+'</div>';
+},
+selCl(b){document.querySelectorAll('.fonte').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.grupo-btn').forEach(x=>x.disabled=false);const s=this.phases[this.phase].steps[this.step],it=s.itens.find(x=>x.id===b.dataset.id);this._cl.sel=it;$('clFb').innerHTML=this.fb('info','👉','Fonte escolhida: <strong>'+it.nome+'</strong>. Agora escolha renovável ou não renovável.');SFX.play('click')},
+dropCl(ren){
+  const c=this._cl,it=c.sel,s=this.phases[this.phase].steps[this.step];if(!it)return;
+  const ok=ren===it.ren,n=(c.tent[it.id]||0)+1;c.tent[it.id]=n;const b=document.querySelector('.fonte[data-id="'+it.id+'"]');
+  if(!ok)this.anota('fonte-'+it.id);
+  if(!ok&&n===1){SFX.play('no');$('clFb').innerHTML=this.fb('wrong','🔎','<p><strong>'+it.nome+': ainda não.</strong> '+it.erro+'</p><p>Diga em voz alta o critério: em quanto tempo esse recurso se repõe? Depois, escolha o grupo outra vez.</p>');this.mostra($('retorno'));return}
+  const pt=ok?(n===1?20:10):0;this.addScore(pt);SFX.play(ok?'ok':'no');if(n===1)c.primeira++;else c.revistas.push(it);
+  const li=document.createElement('li');li.innerHTML=it.nome+(n>1?'<small>revista</small>':'');$(it.ren?'g1':'g0').appendChild(li);b.remove();c.sel=null;c.postas++;
+  document.querySelectorAll('.grupo-btn').forEach(x=>x.disabled=true);
+  let t='<p><strong>'+it.nome+': '+(it.ren?'renovável':'não renovável')+'.</strong> '+it.acerto+(pt?' <strong>+'+pt+' pontos</strong>':'')+'</p>';
+  if(c.postas===s.itens.length){const r=c.revistas;t+='<p><strong>Você acertou '+c.primeira+' de '+s.itens.length+' na primeira tentativa'+(r.length?' e reviu: '+lista(r.map(x=>x.nome.toLowerCase().replace('terra','Terra').replace('sol','Sol'))):'')+'.</strong></p><p>'+s.fim+'</p>';$('clNx').classList.remove('hidden');document.querySelector('.fontes').remove();this.salva(this.step+1)}
+  $('clFb').innerHTML=this.fb(ok?'correct':'wrong',ok?'✅':'🔎',t);this.mostra($('retorno'));
 },
 
-selCl(el){
-  if(el.classList.contains('placed'))return;
-  document.querySelectorAll('.drag-item').forEach(d=>d.classList.remove('selected-drag'));
-  el.classList.add('selected-drag');
-  this._cs=el;
-  SFX.play('click');
-},
+/* ===== CONVERSA DA EQUIPE ===== */
+renderPausa(s,a){a.innerHTML=this.topo()+this.lumi(s.lumi)+'<div class="painel"><h3>Conversa da equipe</h3>'+s.perguntas.map(p=>'<p>'+p+'</p>').join('')+'</div><p class="text-sm text-muted text-center">Responda falando, desenhando ou escrevendo no caderno. Esta etapa não vale pontos.</p><button type="button" class="btn btn-success btn-block mt-2" style="display:block;margin-left:auto;margin-right:auto" onclick="G.segue()">Já conversamos ▶</button>'},
 
-dropCl(isRenewable){
-  if(!this._cs)return;
-  const el=this._cs;
-  const idx=+el.dataset.i;
-  const item=this._classifyItems[idx];
-  const ok=(isRenewable===item.renewable);
-  el.classList.add('placed');
-  el.classList.remove('selected-drag');
-  const t=document.getElementById(isRenewable?'renItems':'nrenItems');
-  const ch=document.createElement('div');
-  ch.className='dropped-item '+(ok?'correct-drop':'wrong-drop');
-  ch.textContent=el.textContent;
-  t.appendChild(ch);
-  this._cp++;
-  if(ok){
-    this._cc++;
-    this.addScore(20);
-    SFX.play('ok');
-    // Feedback individual do GDD
-    document.getElementById('clFb').innerHTML='<div class="feedback correct"><span class="feedback-icon">✅</span><div class="fb-text">'+item.name+' → Correto! '+item.feedbackCorrect+' <strong>+20</strong></div></div>';
-  }else{
-    this.addScore(-5);
-    SFX.play('no');
-    // Feedback individual do GDD
-    document.getElementById('clFb').innerHTML='<div class="feedback wrong"><span class="feedback-icon">❌</span><div class="fb-text">'+item.name+' → Errado! '+item.feedbackWrong+' <strong>-5</strong></div></div>';
-  }
-  this._cs=null;
-  if(this._cp>=this._ct)setTimeout(()=>{
-    const pc=Math.round(this._cc/this._ct*100);
-    document.getElementById('clFb').innerHTML='<div class="feedback '+(pc>=70?'correct':'info')+'"><span class="feedback-icon">'+(pc>=70?'🎉':'📊')+'</span><div class="fb-text"><strong>'+this._cc+'/'+this._ct+'</strong> ('+pc+'%). '+(pc>=90?'Impressionante!':pc>=70?'Muito bom!':'Continue estudando!')+'</div></div>';
-    document.getElementById('clNx').classList.remove('hidden');
-  },400);
-},
-
-// ============================================
-// RENDERIZAR SIMULAÇÃO ESTRATÉGICA
-// ============================================
+/* ===== SIMULADOR: PLANO A E PLANO B ===== */
+conta(ids){const v=ids.map(i=>this.sim.fontes.find(f=>f.id===i)),m=k=>v.length?Math.round(v.reduce((t,f)=>t+f.ind[k],0)/v.length):null,custo=v.reduce((t,f)=>t+f.custo,0);return {ids,nomes:v.map(f=>f.nome),custo,saldo:this.sim.teto-custo,ind:[m(0),m(1),m(2)],cabe:custo<=this.sim.teto}},
 renderStrategy(s,a){
-  const p=this.phases[this.phase];
-  this._ss=[];this._sd=s;
-  let h='<div class="quiz-progress"><span>Fase '+p.id+'</span><div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:'+(this.step/p.steps.length*100)+'%"></div></div><span>'+(this.step+1)+'/'+p.steps.length+'</span></div>';
-  h+='<div class="lumi-container"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+s.lumiText.replace(/\{name\}/g,this.name)+'</div></div></div>';
-  h+='<button class="hint-btn" id="stHintBtn" onclick="G.useHint()">💜 Dica ('+(this.mh-this.hints)+' restantes)</button><div id="hintArea"></div>';
-  h+='<div class="text-center mb-2"><span class="text-sm" style="color:var(--neon-amber)">💰 R$ <span id="bLeft">'+s.budget+'</span> mi</span><span class="text-sm text-muted" style="margin-left:12px">Escolha '+s.maxSelections+'</span></div>';
-  h+='<div class="strategy-grid">';
-  s.energySources.forEach(x=>{
-    h+='<div class="strategy-card" data-id="'+x.id+'" data-c="'+x.cost+'" data-s="'+x.sustainability+'" data-a="'+x.satisfaction+'" data-p="'+x.capacity+'" onclick="G.togSt(this)"><div class="emoji">'+x.emoji+'</div><div class="name">'+x.name+'</div><div class="detail">'+x.detail+'</div><div class="cost">R$ '+x.cost+' mi</div></div>';
-  });
-  h+='</div>';
-  h+='<div class="indicators"><div class="indicator"><div class="indicator-label">🌱 Sustentab.</div><div class="indicator-value" id="iS">—</div></div><div class="indicator"><div class="indicator-label">😊 Satisfação</div><div class="indicator-value" id="iA">—</div></div><div class="indicator"><div class="indicator-label">⚡ Capacidade</div><div class="indicator-value" id="iP">—</div></div></div>';
-  h+='<div id="stFb"></div>';
-  h+='<button class="btn btn-success btn-lg btn-block mt-2 hidden" id="stOk" onclick="G.confSt()">✅ Confirmar Plano</button>';
-  a.innerHTML=h;
-  this._currentHint=s.hint;
+  this._st={etapa:'A',sel:[],antes:[],modo:'',final:''};
+  const S=this.sim;
+  a.innerHTML=this.topo()+this.lumi(this.nome(s.lumi))+this.dicaHTML()+'<details class="painel"><summary>O que significam os números?</summary><p style="margin-top:8px">'+S.legenda+'</p><p>Cada índice do plano é a média das notas das três fontes. '+S.pergunta+'</p><div class="rolagem"><table class="quadro"><caption>Notas de cada fonte no jogo (0 a 100)</caption><thead><tr><th scope="col">Fonte</th><th scope="col">Sustenta&shy;bilidade</th><th scope="col">Satis&shy;fação</th><th scope="col">Capaci&shy;dade</th></tr></thead><tbody>'+S.fontes.map(f=>'<tr><th scope="row">'+f.nome+'</th>'+f.ind.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details><div id="simArea" tabindex="-1"></div>';
+  this.simEscolha();
 },
-
-togSt(c){
-  const id=c.dataset.id,co=+c.dataset.c,s=this._sd;
-  if(c.classList.contains('selected')){
-    c.classList.remove('selected');
-    this._ss=this._ss.filter(x=>x.id!==id);
-  }else{
-    if(this._ss.length>=s.maxSelections){document.getElementById('stFb').innerHTML='<div class="feedback info"><span class="feedback-icon">⚠️</span><div class="fb-text">Já selecionou '+s.maxSelections+'. Desmarque uma.</div></div>';return}
-    const tc=this._ss.reduce((a,x)=>a+x.c,0)+co;
-    if(tc>s.budget){document.getElementById('stFb').innerHTML='<div class="feedback wrong"><span class="feedback-icon">💰</span><div class="fb-text">Sem orçamento! R$ '+tc+' mi > R$ '+s.budget+' mi.</div></div>';SFX.play('no');return}
-    c.classList.add('selected');
-    this._ss.push({id,c:co,s:+c.dataset.s,a:+c.dataset.a,p:+c.dataset.p});
-  }
-  SFX.play('click');
-  this.updInd();
-  document.getElementById('stOk').classList.toggle('hidden',this._ss.length!==this._sd.maxSelections);
-  document.getElementById('stFb').innerHTML='';
+simEscolha(){
+  const t=this._st,A=this.planos.A;
+  $('simArea').innerHTML='<div class="painel"><h3>'+(t.etapa==='A'?'Plano A: escolha três fontes':'Plano B: troque uma fonte')+'</h3><p>'+(t.etapa==='A'?'O limite é de R$ 500 milhões. Observe o que melhora e o que piora.':'O plano A está guardado: '+lista(A.map(i=>this.sim.fontes.find(f=>f.id===i).nome))+'. Tire uma fonte e coloque outra. Se quiser, troque mais de uma.')+'</p></div><div class="strategy-grid" role="group" aria-label="Fontes para o plano">'+this.sim.fontes.map(f=>'<button type="button" class="strategy-card" aria-pressed="false" data-id="'+f.id+'" onclick="G.togSt(this.dataset.id)"><div class="emoji" aria-hidden="true">'+f.emoji+'</div><div class="name">'+f.nome+'</div><div class="detail">'+f.detalhe+'</div><div class="cost">R$ '+f.custo+' mi</div><div class="estado-cartao"></div></button>').join('')+'</div><div id="simFecha"><div class="painel" id="simConta" role="status"></div><div id="stFb" role="status"></div><button type="button" class="btn btn-success btn-block mt-2" id="stOk" style="display:block;margin-left:auto;margin-right:auto" onclick="G.guarda()"></button></div>'+(t.etapa==='B'?'<div class="linha-botoes mt-2"><button type="button" class="btn btn-outline btn-sm" onclick="G.voltaA()">Refazer o plano A</button></div>':'');
+  this.simConta();
 },
-
-updInd(){
-  const s=this._ss,b=this._sd.budget;
-  document.getElementById('bLeft').textContent=b-s.reduce((a,x)=>a+x.c,0);
-  if(!s.length){['iS','iA','iP'].forEach(id=>document.getElementById(id).textContent='—');return}
-  const av=(k)=>Math.round(s.reduce((a,x)=>a+x[k],0)/s.length);
-  const sv=(id,v)=>{const e=document.getElementById(id);e.textContent=v+'%';e.className='indicator-value '+(v>=70?'good':v>=50?'medium':'bad')};
-  sv('iS',av('s'));sv('iA',av('a'));sv('iP',av('p'));
+voltaA(){const t=this._st;t.etapa='A';t.sel=this.planos.A.slice();this.simEscolha();$('simArea').focus({preventScroll:true});this.mostra($('simArea'))},
+togSt(id){
+  const t=this._st,tem=t.sel.includes(id);$('stFb').innerHTML='';
+  if(!tem&&t.sel.length>=3){$('stFb').innerHTML=this.fb('info','⚠️','O plano já tem três fontes. Tire uma para colocar outra.');this.mostra($('stFb'));return}
+  if(!tem)t.antes=t.sel.slice();
+  t.sel=tem?t.sel.filter(x=>x!==id):[...t.sel,id];SFX.play('click');this.simConta();if(t.sel.length===3)this.mostra($('simFecha'));
+  if(t.sel.includes('nuclear')&&(!tem)){const c=this.conta(t.sel);$('stFb').innerHTML=this.fb('info','💰','<p>'+this.sim.nuclear+'</p>'+(c.cabe?'':'<p>O seu plano está em R$ '+c.custo+' milhões.</p>')+'<div class="linha-botoes mt-1"><button type="button" class="btn btn-primary btn-sm" onclick="G.semNuclear()">Trocar a nuclear</button><button type="button" class="btn btn-outline btn-sm" onclick="G.anterior()">Voltar ao plano anterior</button></div>');this.mostra($('stFb'))}
 },
-
+semNuclear(){this._st.sel=this._st.sel.filter(x=>x!=='nuclear');$('stFb').innerHTML='';this.simConta();document.querySelector('.strategy-card').focus()},
+anterior(){this._st.sel=this._st.antes.slice();$('stFb').innerHTML='';this.simConta();document.querySelector('.strategy-card').focus()},
+tabela(p,q){ /* um plano ou A ao lado de B */
+  const R=['Sustenta&shy;bilidade','Satisfação','Capacidade no modelo'],ms=v=>'<span class="junto">R$ '+v+' mi</span>',d=(x,y,m)=>x===y?'igual':(y>x?'+':'−')+Math.abs(y-x)+(m?' mi':'');
+  const L=[['Custo',ms(p.custo),q&&ms(q.custo),q&&d(p.custo,q.custo,1)],['Saldo',ms(p.saldo),q&&ms(q.saldo),q&&d(p.saldo,q.saldo,1)],...R.map((r,i)=>[r,p.ind[i],q&&q.ind[i],q&&d(p.ind[i],q.ind[i])])];
+  return '<div class="rolagem"><table class="quadro"><caption>'+(q?'Compare os dois planos':'Como está o plano')+' <small>(índices em pontos, de 0 a 100)</small>'+'</caption><thead><tr><th scope="col"></th><th scope="col">Plano '+(q||this._st.etapa==='A'?'A':'B')+'</th>'+(q?'<th scope="col">Plano B</th><th scope="col">De A para B</th>':'')+'</tr></thead><tbody>'+L.map(l=>'<tr><th scope="row">'+l[0]+'</th><td>'+l[1]+'</td>'+(q?'<td>'+l[2]+'</td><td>'+l[3]+'</td>':'')+'</tr>').join('')+'</tbody></table></div>'},
+simConta(){
+  const t=this._st,c=this.conta(t.sel),n=t.sel.length,ok=$('stOk'),A=t.etapa==='B'?this.conta(this.planos.A):null;
+  document.querySelectorAll('.strategy-card').forEach(b=>{const s=t.sel.includes(b.dataset.id);b.setAttribute('aria-pressed',s);b.querySelector('.estado-cartao').textContent=s?'✓ no plano':''});
+  let h=n?'<p><strong>No plano:</strong> '+lista(c.nomes)+'. '+(c.cabe?'Custo de R$ '+c.custo+' milhões, sobram R$ '+c.saldo+' milhões.':'')+'</p>':'<p>Ainda sem dados. Escolha a primeira fonte.</p>';
+  if(!c.cabe)h+='<p class="alerta">O custo é de R$ '+c.custo+' milhões e passa R$ '+(-c.saldo)+' milhões do limite. Troque uma fonte.</p>';
+  if(n===3&&c.cabe)h+=A?this.tabela(A,c):this.tabela(c);
+  $('simConta').innerHTML=h;
+  const igual=A&&n===3&&t.sel.slice().sort().join()===this.planos.A.slice().sort().join();
+  ok.disabled=n!==3||!c.cabe||igual;
+  ok.textContent=n<3?'Faltam '+(3-n)+(3-n>1?' fontes':' fonte'):!c.cabe?'Acima do limite':igual?'Igual ao plano A: troque uma fonte':'✅ Guardar plano '+t.etapa;
+},
+guarda(){
+  const t=this._st;this.planos[t.etapa]=t.sel.slice();SFX.play('ok');
+  if(t.etapa==='A'){t.etapa='B';t.sel=this.planos.A.slice();this.simEscolha()}else this.simConselho();
+  $('simArea').focus({preventScroll:true});const y=$('simArea').getBoundingClientRect().top-70;window.scrollBy({top:y,behavior:'instant'});
+},
+simConselho(){
+  const t=this._st,S=this.sim,A=this.conta(this.planos.A),B=this.conta(this.planos.B);
+  $('simArea').innerHTML='<div class="painel"><p><strong>Plano A:</strong> '+lista(A.nomes)+'.</p><p><strong>Plano B:</strong> '+lista(B.nomes)+'.</p>'+this.tabela(A,B)+'</div><div class="painel"><h3>Antes de decidir, ouça os moradores</h3>'+S.falas.map(f=>'<div class="fala"><b>'+f[0]+':</b> “'+f[1]+'”</div>').join('')+'<p>Que resposta vocês dariam? Digam também um dado que ainda falta.</p><div class="escolha" id="modo" role="group" aria-label="Como vocês responderam">'+[['oral','Expliquei em voz alta'],['caderno','Registrei no caderno'],['texto','Quero escrever aqui']].map(m=>'<button type="button" aria-pressed="false" data-m="'+m[0]+'" onclick="G.modo(this)">'+m[1]+'</button>').join('')+'</div><label class="hidden" id="notaCaixa"><span class="text-sm">Escreva em poucas palavras. O texto não é guardado nem enviado.</span><textarea class="nota" id="nota" maxlength="400"></textarea></label></div><div class="painel"><h3>Qual plano vocês levam ao Conselho?</h3><div class="escolha" id="qual" role="group" aria-label="Plano escolhido"><button type="button" aria-pressed="false" data-p="A" onclick="G.qual(this)">Plano A: '+lista(A.nomes)+'</button><button type="button" aria-pressed="false" data-p="B" onclick="G.qual(this)">Plano B: '+lista(B.nomes)+'</button></div></div><button type="button" class="btn btn-success btn-block mt-2" id="stFim" disabled style="display:block;margin-left:auto;margin-right:auto" onclick="G.confSt()">Apresentar ao Conselho</button><div class="linha-botoes mt-2" id="rever"><button type="button" class="btn btn-outline btn-sm" onclick="G.revisa()">Mudar o plano B</button></div><div id="retorno"><div id="stFb" role="status"></div>'+this.seguinte('stNx')+'</div>';
+  if(t.modo)this.modo(document.querySelector('[data-m="'+t.modo+'"]'));if(t.nota)$('nota').value=t.nota;
+},
+modo(b){document.querySelectorAll('#modo button').forEach(x=>x.setAttribute('aria-pressed',x===b));this._st.modo=b.dataset.m;$('notaCaixa').classList.toggle('hidden',b.dataset.m!=='texto');this.podeFim()},
+qual(b){document.querySelectorAll('#qual button').forEach(x=>x.setAttribute('aria-pressed',x===b));this._st.final=b.dataset.p;this.podeFim()},
+podeFim(){$('stFim').disabled=!(this._st.modo&&this._st.final)},
+revisa(){const t=this._st;t.nota=$('nota').value;t.etapa='B';t.sel=this.planos.B.slice();t.final='';this.simEscolha();$('simArea').focus({preventScroll:true});window.scrollBy({top:$('simArea').getBoundingClientRect().top-70,behavior:'instant'})},
+conclusao(p){const S=this.sim;return 'O plano com '+lista(p.nomes.map(n=>n==='PCH'?n:n.toLowerCase()))+' custa R$ '+p.custo+' milhões e '+(p.saldo?'deixa R$ '+p.saldo+' milhões.':'usa todo o limite.')+(p.ids.includes('hidro')?'':' Ele evita uma nova obra no rio neste cenário.')+' '+p.ids.map(i=>S.fontes.find(f=>f.id===i).cuidado).join(' ')+' Que dado da escola você pediria?'},
 confSt(){
-  const s=this._ss,as=Math.round(s.reduce((a,x)=>a+x.s,0)/s.length);
-  const rn=['solar','eolica','hidro','biomassa'];
-  const rc=s.filter(x=>rn.includes(x.id)).length;
-  let pt=50;
-  if(as>=70)pt+=20;else if(as>=50)pt+=10;
-  if(rc>=2)pt+=15;
-  if(Math.round(s.reduce((a,x)=>a+x.p,0)/s.length)>=70)pt+=10;
-  const nm=s.map(x=>{const src=this._sd.energySources.find(e=>e.id===x.id);return src?src.emoji+' '+src.name:x.id}).join(', ');
-  let fb;
-  if(as>=75&&rc>=2)fb='Excelente, <strong>'+this.name+'</strong>! 🌟 '+nm+' — sustentabilidade '+as+'%! Energópolis terá energia limpa!';
-  else if(as>=50)fb='Bom plano! '+nm+'. Sustentabilidade '+as+'% — equilibrado.';
-  else fb='Plano ousado! '+nm+', sustentabilidade baixa ('+as+'%). Impactos significativos.';
-  this.addScore(pt);
-  document.querySelectorAll('.strategy-card').forEach(c=>c.style.pointerEvents='none');
-  document.getElementById('stOk').classList.add('hidden');
-  document.getElementById('stFb').innerHTML='<div class="feedback '+(as>=60?'correct':'info')+'"><span class="feedback-icon">'+(as>=70?'🌟':as>=50?'👍':'🤔')+'</span><div class="fb-text">'+fb+' <strong>+'+pt+' pts</strong></div></div>';
-  const nb=document.createElement('button');
-  nb.className='btn btn-success btn-block mt-2';
-  nb.textContent='Continuar ▶';
-  nb.onclick=()=>{this.step++;this.nextStep()};
-  document.getElementById('stFb').after(nb);
-  SFX.play(as>=60?'ok':'hint');
+  const f=this._st.final,p=this.conta(this.planos[f]);this.planos.final=f;this.addScore(100);
+  document.querySelectorAll('#simArea .escolha button').forEach(b=>b.disabled=true);$('nota').readOnly=true;$('stFim').remove();$('rever').remove();
+  $('stFb').innerHTML=this.fb('correct','🏛️','<p><strong>Plano '+f+' apresentado. +100 pontos.</strong></p><p>'+this.conclusao(p)+'</p>');$('stNx').classList.remove('hidden');this.salva(this.step+1);this.mostra($('retorno'));SFX.play('ok');
 },
 
-// ============================================
-// SISTEMA DE DICAS (10 globais, sem desconto)
-// ============================================
-useHint(){
-  if(this.hints>=this.mh){
-    document.getElementById('hintArea').innerHTML='<div class="hint-box">💜 Dicas esgotadas!</div>';
-    return;
-  }
-  this.hints++;
-  // Atualizar todos os botões de dica visíveis
-  document.querySelectorAll('.hint-btn').forEach(b=>{
-    b.innerHTML='💜 Dica ('+(this.mh-this.hints)+' restantes)';
-    if(this.hints>=this.mh)b.disabled=true;
-  });
-  document.getElementById('hintArea').innerHTML='<div class="hint-box"><span>💡</span><span>'+this._currentHint+'</span></div>';
-  SFX.play('hint');
-},
-
-// ============================================
-// PONTUAÇÃO
-// ============================================
-addScore(p){
-  this.score=Math.max(0,this.score+p);
-  this.ps[this.phase]+=p;
-  document.getElementById('headerScore').textContent=this.score;
-  const e=document.createElement('div');
-  e.className='score-pop '+(p>=0?'positive':'negative');
-  e.textContent=p>=0?'+'+p:p;
-  e.style.left='50%';e.style.top='40%';
-  document.body.appendChild(e);
-  setTimeout(()=>e.remove(),1000);
-},
-
-// ============================================
-// RESULTADOS DA FASE (com diálogo de transição)
-// ============================================
+/* ===== FIM DE FASE ===== */
+daFase(f){ /* o que ficou para rever em uma fase */
+  const v=[];this.phases[f].steps.forEach(s=>{
+    if(s.type==='quiz'&&this.rever.includes(s.id)){const o=s.ops.find(x=>x.id===s.certa);v.push({foco:s.foco,t:s.pergunta,r:'<strong>Resposta certa:</strong> '+o.t+' '+o.r})}
+    if(s.type==='scene')s.itens.forEach(i=>{if(this.rever.includes('cena-'+i.id))v.push({foco:'Objetos que usam eletricidade',t:i.nome+': usa eletricidade?',r:i.retorno.replace('Reveja essa escolha. ','Não. ')})});
+    if(s.type==='classify')s.itens.forEach(i=>{if(this.rever.includes('fonte-'+i.id))v.push({foco:'Classificação das fontes',t:i.nome+': renovável ou não renovável?',r:'<strong>'+(i.ren?'Renovável':'Não renovável')+'.</strong> '+i.acerto})})});
+  return v},
 showPhaseResults(){
-  const p=this.phases[this.phase];
-  const ps=Math.max(0,this.ps[this.phase]);
-  const mx=this.pm[this.phase];
-  const pc=Math.min(100,Math.round(ps/mx*100));
-  const st=pc>=90?3:pc>=60?2:pc>=30?1:0;
-
-  // Diálogo de encerramento/transição da Lumi (texto exato do GDD)
-  const closing=p.closingDialogue?p.closingDialogue.replace(/\{name\}/g,this.name):'';
-
-  let h='<div class="big-emoji">'+p.emoji+'</div>';
-  h+='<h2>Fase '+p.id+' Completa!</h2>';
-  h+='<p class="text-muted">'+p.title+'</p>';
-  h+='<div class="score-display">'+ps+' pts</div>';
-  h+='<div class="stars">';
-  for(let i=1;i<=3;i++)h+='<span class="star '+(i<=st?'earned':'empty')+'" style="animation-delay:'+i*.2+'s">⭐</span>';
-  h+='</div>';
-
-  // Diálogo de transição narrativa
-  if(closing){
-    h+='<div class="lumi-container mt-2"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+closing+'</div></div></div>';
-  }
-
-  h+='<button class="btn btn-primary btn-lg mt-3" onclick="G.advPhase()">'+(this.phase<3?'▶ Fase '+(this.phase+2):'🏆 Resultado Final')+'</button>';
-  document.getElementById('phaseResultsContent').innerHTML=h;
-  this.showScreen('screenPhaseResults');
-  SFX.play('up');
+  const f=this.phase,p=this.phases[f],ps=Math.max(0,this.ps[f]),mx=this.maximo(f);
+  if(ps<this.melhor[f])this.ps[f]=this.melhor[f];
+  this.melhor[f]=Math.max(ps,this.melhor[f]);
+  const pt=this.melhor[f],pc=pt/mx,st=pc>=.9?3:pc>=.6?2:pc>=.3?1:0,rv=this.daFase(f);
+  this.salva(p.steps.length);this.updateHeader();
+  $('phaseResultsContent').innerHTML='<div class="big-emoji" aria-hidden="true">'+p.emoji+'</div><h2>Fase '+p.id+' completa!</h2><p class="text-muted">'+p.title+'</p><div class="score-display">'+pt+' de '+mx+' pontos</div>'+(ps<pt?'<p class="text-sm text-muted">Nesta tentativa: '+ps+'. Vale a melhor pontuação.</p>':'')+'<div class="stars" role="img" aria-label="'+st+' de 3 estrelas">'+[1,2,3].map(i=>'<span class="star '+(i<=st?'earned':'empty')+'" style="animation-delay:'+i*.2+'s">⭐</span>').join('')+'</div>'+(rv.length?'<div class="revisao"><h3>Para rever ('+rv.length+')</h3>'+rv.map(r=>'<details><summary>'+r.t+'</summary><p>'+r.r+'</p></details>').join('')+'</div>':'<p class="regra">Você acertou todos os desafios desta fase.</p>')+this.lumi(this.nome(p.closingDialogue))+'<div class="linha-botoes mt-3"><button type="button" class="btn btn-primary btn-lg" onclick="G.advPhase()">'+(f<3?'▶ Ir para a fase '+(f+2):'🏆 Ver o certificado')+'</button><button type="button" class="btn btn-outline btn-sm" onclick="G.refaz()">🔄 Jogar esta fase de novo</button></div>';
+  this.showScreen('screenPhaseResults','phaseResultsContent');SFX.play('up');
 },
+refaz(){const f=this.phase,ids=[];this.phases[f].steps.forEach(s=>{if(s.type==='quiz')ids.push(s.id);if(s.itens)s.itens.forEach(i=>ids.push('cena-'+i.id,'fonte-'+i.id))});this.rever=this.rever.filter(i=>!ids.includes(i));this.ps[f]=0;this.showPhaseIntro()},
+advPhase(){if(this.phase<3){this.phase++;this.showPhaseIntro()}else this.showCert()},
 
-advPhase(){
-  if(this.phase<3){this.phase++;this.step=0;this.showPhaseIntro()}
-  else this.showCert();
-},
-
-// ============================================
-// CERTIFICADO (texto exato do GDD)
-// ============================================
+/* ===== CERTIFICADO ===== */
 showCert(){
-  const t=this.score;
-  const maxTotal=this.pm.reduce((a,b)=>a+b,0); // ~980
-  const pct=Math.round(t/maxTotal*100);
-  let ti,md,rk,faixa;
-  if(pct>=90){ti='Mestre da Energia Sustentável';md='💎';rk='DIAMANTE';faixa='diamond'}
-  else if(pct>=70){ti='Engenheiro(a) de Energópolis';md='🥇';rk='OURO';faixa='gold'}
-  else if(pct>=50){ti='Técnico(a) em Energia';md='🥈';rk='PRATA';faixa='silver'}
-  else{ti='Aprendiz de Energia';md='🥉';rk='BRONZE';faixa='bronze'}
-
-  // Narrativa da Lumi por faixa
-  const narrative=this.certData.narratives[faixa].replace(/\{name\}/g,this.name);
-  // Mensagem por faixa
-  const msg=this.certData.messages[faixa];
-
-  let h='';
-  // Diálogo da Lumi
-  h+='<div class="lumi-container" style="margin-bottom:20px"><div class="lumi-bubble"><div class="lumi-avatar">💡</div><div class="lumi-text"><div class="lumi-name">LUMI</div>'+narrative+'</div></div></div>';
-  // Certificado
-  h+='<div class="cert-header">Conselho Jovem de Energia</div>';
-  h+='<div class="cert-title">CERTIFICADO DE CONCLUSÃO</div>';
-  h+='<div class="cert-medal">'+md+'</div>';
-  h+='<p class="text-muted text-sm">Certificamos que</p>';
-  h+='<div class="cert-name">'+this.name+'</div>';
-  h+='<p class="text-muted text-sm">concluiu a missão</p>';
-  h+='<div class="cert-title" style="font-size:clamp(.9rem,2.5vw,1.2rem);margin:10px 0">⚡ ENERGÓPOLIS — Luz para o Futuro</div>';
-  h+='<div class="cert-rank">Título: '+ti+' — '+rk+'</div>';
-  h+='<div class="cert-score">'+t+' pontos</div>';
-  // Mensagem por faixa
-  h+='<div class="cert-message">'+msg+'</div>';
-  // O que você aprendeu
-  h+='<div class="cert-learned"><div class="cert-learned-title">O que você aprendeu</div>';
-  this.certData.learned.forEach(l=>{
-    h+='<div class="cert-learned-item">'+l+'</div>';
-  });
-  h+='</div>';
-  // Rodapé
-  h+='<div class="cert-footer">BNCC: EF08CI01 • SAEB: E1A4, E1C3, E1C10<br>Ciência Plural — www.cienciaplural.com.br<br>'+new Date().toLocaleDateString('pt-BR')+'</div>';
-
-  document.getElementById('certificateContent').innerHTML=h;
-  this.showScreen('screenCertificate');
-  document.getElementById('gameHeader').classList.remove('visible');
-  SFX.play('win');
-  this.confetti();
-
-  // Botão jogar novamente
-  const rd=document.createElement('div');
-  rd.className='mt-3 text-center';
-  rd.innerHTML='<button class="btn btn-outline btn-sm" onclick="location.reload()">🔄 Jogar Novamente</button>';
-  document.getElementById('certificateContent').after(rd);
+  const t=this.score,mx=[0,1,2,3].reduce((s,f)=>s+this.maximo(f),0),pc=t/mx,[ti,md,rk]=pc>=.9?['Mestre da Energia Sustentável','💎','DIAMANTE']:pc>=.7?['Engenheiro(a) de Energópolis','🥇','OURO']:pc>=.5?['Técnico(a) em Energia','🥈','PRATA']:['Aprendiz de Energia','🥉','BRONZE'];
+  const rv=[0,1,2,3].map(f=>this.daFase(f)),boas=this.phases.filter((p,f)=>!rv[f].length).map(p=>p.id),focos=[...new Set(rv.flat().map(r=>r.foco))],pl=this.planos.final&&this.conta(this.planos[this.planos.final]);
+  let fala='A luz voltou à escola'+(this.name?', '+esc(this.name):'')+', e o Conselho Jovem já tem um plano para discutir. '+(boas.length===4?'Você acertou todos os desafios! Agora, explique para alguém por que o celular tocava música durante o apagão.':(boas.length?'Você acertou todos os desafios '+(boas.length>1?'das fases ':'da fase ')+lista(boas.map(String))+'. ':'')+'Vale rever '+(focos.length>1?'estes assuntos':'este assunto')+', com os cartões ou com a turma: <strong>'+lista(focos.slice(0,4).map(x=>x.toLowerCase()))+'</strong>.');
+  $('certLumi').innerHTML=this.lumi(fala);
+  $('certificateContent').innerHTML='<div class="cert-header">Conselho Jovem de Energia</div><h2 class="cert-title">CERTIFICADO DE CONCLUSÃO</h2><div class="cert-medal" aria-hidden="true">'+md+'</div><p class="text-muted text-sm">Certificamos que</p><div class="cert-name">'+(this.name?esc(this.name):'a Equipe de Energópolis')+'</div><p class="text-muted text-sm">concluiu a missão</p><div class="cert-title" style="font-size:clamp(.9rem,2.5vw,1.2rem);margin:10px 0">⚡ ENERGÓPOLIS — Luz para o Futuro</div><div class="cert-rank">'+ti+' — '+rk+'</div><div class="cert-score">'+t+' de '+mx+' pontos</div>'+(pl?'<div class="cert-message"><strong>Plano apresentado ao Conselho:</strong> '+lista(pl.nomes)+'. Custo de R$ '+pl.custo+' milhões fictícios.</div>':'')+'<div class="cert-learned"><div class="cert-learned-title">Nesta missão, a equipe trabalhou</div>'+['⚡ Transformações de energia em aparelhos do dia a dia','🔌 O caminho da eletricidade, da usina até a escola','♻️ O tempo de reposição das fontes','⚖️ Benefícios e impactos de cada usina','🏙️ A comparação de dois planos para a cidade'].map(l=>'<div class="cert-learned-item">'+l+'</div>').join('')+'</div><div class="cert-footer">BNCC: EF08CI01 • SAEB: E1A4, E1C3, E1C10<br>Ciência Plural — cienciaplural.com.br<br>'+new Date().toLocaleDateString('pt-BR')+'</div>';
+  const todos=rv.flat();
+  $('certDepois').innerHTML=(todos.length?'<div class="revisao"><h3>O que você reviu na missão ('+todos.length+')</h3>'+todos.map(r=>'<details><summary>'+r.t+'</summary><p>'+r.r+'</p></details>').join('')+'</div>':'')+'<div class="linha-botoes mt-3"><button type="button" class="btn btn-primary btn-sm" onclick="G.outra()">🔄 Nova missão</button></div>';
+  this.showScreen('screenCertificate','certificateContent');$('gameHeader').classList.remove('visible');SFX.play('win');this.confetti();
 },
-
+outra(){this.apaga();location.reload()},
 confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   const c=['#00d4ff','#00ff88','#ffb800','#ff4757','#a855f7','#ff6b9d'];
   for(let i=0;i<50;i++){
     const e=document.createElement('div');
