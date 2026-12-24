@@ -280,16 +280,6 @@
     </div>
   </footer>
 
-  <script>
-    /* Imprime só a atividade; Ctrl+P continua imprimindo a página inteira. */
-    document.getElementById('btn-imprimir').addEventListener('click', function () {
-      document.documentElement.classList.add('so-atividade');
-      window.print();
-    });
-    window.addEventListener('afterprint', function () {
-      document.documentElement.classList.remove('so-atividade');
-    });
-  </script>
   <script src="/js/main.js"></script>
   <script src="/js/consent.js"></script>
 </body>
