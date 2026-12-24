@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="622" viewBox="0 0 1080 622" role="img" aria-labelledby="titulo descricao" lang="pt-BR"><title id="titulo">O que há nos potes?</title><desc id="descricao">Pote A com doze partículas próximas em posições regulares, que vibram. Pote B com doze partículas próximas, sem fileiras fixas, que trocam de vizinhas. Pote C com doze partículas distantes, em movimento por todo o espaço.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#202144"/></marker></defs><g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="622" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="36" y="35" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="45" y="26" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="45" y="35" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="45" y="44" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="54" y="35" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<text x="78" y="47" fill="#027F7F" font-size="21" font-weight="700" text-anchor="start" >PIXEL CHEF    /    DESPENSA</text>
+<text x="36" y="100" fill="#202144" font-size="40" font-weight="700" text-anchor="start" >O que há nos potes?</text>
+<text x="39" y="146" fill="#50576a" font-size="23" font-weight="500" text-anchor="start" >Em cada pote, os pontos representam doze partículas de uma mesma substância.</text>
+<rect x="32" y="175" width="328" height="316" rx="16" fill="#fbfbfa" stroke="#3E328C" stroke-width="3"/>
+<text x="196" y="215" fill="#3E328C" font-size="27" font-weight="700" text-anchor="middle" >Pote A</text>
+<line x1="48" y1="229" x2="344" y2="229" stroke="#c4c6ce" stroke-width="2"/>
+<circle cx="142" cy="373" r="13" fill="#3E328C"/>
+<circle cx="178" cy="373" r="13" fill="#3E328C"/>
+<circle cx="214" cy="373" r="13" fill="#3E328C"/>
+<circle cx="250" cy="373" r="13" fill="#3E328C"/>
+<circle cx="142" cy="409" r="13" fill="#3E328C"/>
+<circle cx="178" cy="409" r="13" fill="#3E328C"/>
+<circle cx="214" cy="409" r="13" fill="#3E328C"/>
+<circle cx="250" cy="409" r="13" fill="#3E328C"/>
+<circle cx="142" cy="445" r="13" fill="#3E328C"/>
+<circle cx="178" cy="445" r="13" fill="#3E328C"/>
+<circle cx="214" cy="445" r="13" fill="#3E328C"/>
+<circle cx="250" cy="445" r="13" fill="#3E328C"/>
+<text x="196" y="535" fill="#202144" font-size="24" font-weight="600" text-anchor="middle" >Vibram em torno de</text>
+<text x="196" y="567" fill="#202144" font-size="24" font-weight="600" text-anchor="middle" >posições estáveis.</text>
+<rect x="375" y="175" width="328" height="316" rx="16" fill="#fbfbfa" stroke="#3E328C" stroke-width="3"/>
+<text x="539" y="215" fill="#3E328C" font-size="27" font-weight="700" text-anchor="middle" >Pote B</text>
+<line x1="391" y1="229" x2="687" y2="229" stroke="#c4c6ce" stroke-width="2"/>
+<circle cx="472" cy="386" r="13" fill="#3E328C"/>
+<circle cx="502" cy="366" r="13" fill="#3E328C"/>
+<circle cx="538" cy="366" r="13" fill="#3E328C"/>
+<circle cx="573" cy="362" r="13" fill="#3E328C"/>
+<circle cx="462" cy="423" r="13" fill="#3E328C"/>
+<circle cx="500" cy="404" r="13" fill="#3E328C"/>
+<circle cx="532" cy="403" r="13" fill="#3E328C"/>
+<circle cx="569" cy="399" r="13" fill="#3E328C"/>
+<circle cx="603" cy="392" r="13" fill="#3E328C"/>
+<circle cx="504" cy="445" r="13" fill="#3E328C"/>
+<circle cx="543" cy="438" r="13" fill="#3E328C"/>
+<circle cx="587" cy="433" r="13" fill="#3E328C"/>
+<text x="539" y="535" fill="#202144" font-size="24" font-weight="600" text-anchor="middle" >Ficam próximas e</text>
+<text x="539" y="567" fill="#202144" font-size="24" font-weight="600" text-anchor="middle" >trocam de vizinhas.</text>
+<rect x="718" y="175" width="328" height="316" rx="16" fill="#fbfbfa" stroke="#3E328C" stroke-width="3"/>
+<text x="882" y="215" fill="#3E328C" font-size="27" font-weight="700" text-anchor="middle" >Pote C</text>
+<line x1="734" y1="229" x2="1030" y2="229" stroke="#c4c6ce" stroke-width="2"/>
+<circle cx="763" cy="265" r="13" fill="#3E328C"/>
+<circle cx="862" cy="250" r="13" fill="#3E328C"/>
+<circle cx="994" cy="255" r="13" fill="#3E328C"/>
+<circle cx="812" cy="320" r="13" fill="#3E328C"/>
+<circle cx="908" cy="307" r="13" fill="#3E328C"/>
+<circle cx="987" cy="336" r="13" fill="#3E328C"/>
+<circle cx="758" cy="391" r="13" fill="#3E328C"/>
+<circle cx="866" cy="369" r="13" fill="#3E328C"/>
+<circle cx="926" cy="381" r="13" fill="#3E328C"/>
+<circle cx="800" cy="452" r="13" fill="#3E328C"/>
+<circle cx="892" cy="453" r="13" fill="#3E328C"/>
+<circle cx="991" cy="441" r="13" fill="#3E328C"/>
+<text x="882" y="535" fill="#202144" font-size="24" font-weight="600" text-anchor="middle" >Percorrem o espaço</text>
+<text x="882" y="567" fill="#202144" font-size="24" font-weight="600" text-anchor="middle" >em várias direções.</text>
+<text x="540" y="607" fill="#50576a" font-size="21" font-weight="500" text-anchor="middle" >Modelo esquemático. Tamanhos e distâncias fora de escala.</text>
+</g></svg>
