@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="630" viewBox="0 0 1080 630" role="img" aria-labelledby="titulo descricao" lang="pt-BR"><title id="titulo">Seis caminhos para a mesma substância</title><desc id="descricao">Na fusão, na vaporização e na sublimação, a amostra recebe energia. Nos sentidos inversos, solidificação, condensação e deposição, ela cede energia.</desc><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#202144"/></marker></defs><g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="1080" height="630" rx="0" fill="white" stroke="none" stroke-width="2"/>
+<rect x="36" y="35" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="45" y="26" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="45" y="35" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="45" y="44" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<rect x="54" y="35" width="9" height="9" rx="0" fill="#027F7F" stroke="none" stroke-width="2"/>
+<text x="78" y="47" fill="#027F7F" font-size="21" font-weight="700" text-anchor="start" >PIXEL CHEF    /    FOGÃO</text>
+<text x="36" y="100" fill="#202144" font-size="40" font-weight="700" text-anchor="start" >Seis caminhos para a mesma substância</text>
+<text x="39" y="148" fill="#50576a" font-size="23" font-weight="500" text-anchor="start" >Leia cada percurso da esquerda para a direita. A amostra é o material que muda.</text>
+<rect x="32" y="178" width="497" height="418" rx="12" fill="#fcfcfa" stroke="#027F7F" stroke-width="3"/>
+<text x="280" y="223" fill="#027F7F" font-size="27" font-weight="700" text-anchor="middle" >A amostra recebe energia</text>
+<line x1="54" y1="245" x2="507" y2="245" stroke="#027F7F" stroke-width="2"/>
+<text x="280" y="286" fill="#027F7F" font-size="24" font-weight="700" text-anchor="middle" >Fusão</text>
+<text x="150" y="329" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Sólido</text>
+<text x="407" y="329" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Líquido</text>
+<line x1="224" y1="321" x2="329" y2="321" stroke="#202144" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="57" y1="352" x2="504" y2="352" stroke="#c0c2ca" stroke-width="1.6"/>
+<text x="280" y="398" fill="#027F7F" font-size="24" font-weight="700" text-anchor="middle" >Vaporização</text>
+<text x="150" y="441" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Líquido</text>
+<text x="407" y="441" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Gás</text>
+<line x1="224" y1="433" x2="329" y2="433" stroke="#202144" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="57" y1="464" x2="504" y2="464" stroke="#c0c2ca" stroke-width="1.6"/>
+<text x="280" y="510" fill="#027F7F" font-size="24" font-weight="700" text-anchor="middle" >Sublimação</text>
+<text x="150" y="553" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Sólido</text>
+<text x="407" y="553" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Gás</text>
+<line x1="224" y1="545" x2="329" y2="545" stroke="#202144" stroke-width="4" marker-end="url(#arr)"/>
+<rect x="551" y="178" width="497" height="418" rx="12" fill="#fcfcfa" stroke="#B72D43" stroke-width="3"/>
+<text x="799" y="223" fill="#B72D43" font-size="27" font-weight="700" text-anchor="middle" >A amostra cede energia</text>
+<line x1="573" y1="245" x2="1026" y2="245" stroke="#B72D43" stroke-width="2"/>
+<text x="799" y="286" fill="#B72D43" font-size="24" font-weight="700" text-anchor="middle" >Solidificação</text>
+<text x="669" y="329" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Líquido</text>
+<text x="926" y="329" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Sólido</text>
+<line x1="743" y1="321" x2="848" y2="321" stroke="#202144" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="576" y1="352" x2="1023" y2="352" stroke="#c0c2ca" stroke-width="1.6"/>
+<text x="799" y="398" fill="#B72D43" font-size="24" font-weight="700" text-anchor="middle" >Condensação</text>
+<text x="669" y="441" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Gás</text>
+<text x="926" y="441" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Líquido</text>
+<line x1="743" y1="433" x2="848" y2="433" stroke="#202144" stroke-width="4" marker-end="url(#arr)"/>
+<line x1="576" y1="464" x2="1023" y2="464" stroke="#c0c2ca" stroke-width="1.6"/>
+<text x="799" y="510" fill="#B72D43" font-size="24" font-weight="700" text-anchor="middle" >Deposição ou ressublimação</text>
+<text x="669" y="553" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Gás</text>
+<text x="926" y="553" fill="#202144" font-size="25" font-weight="500" text-anchor="middle" >Sólido</text>
+<line x1="743" y1="545" x2="848" y2="545" stroke="#202144" stroke-width="4" marker-end="url(#arr)"/>
+</g></svg>
